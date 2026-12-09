@@ -1,0 +1,119 @@
+MODAL_CSS = r"""
+  a.book { color:inherit; text-decoration:none; cursor:pointer; transition:box-shadow .15s, transform .15s; }
+  a.book:hover { box-shadow:0 8px 24px rgba(0,0,0,.10); transform:translateY(-2px); }
+  a.book:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .meta p { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+  .isbn { display:flex; justify-content:space-between; gap:8px; }
+  .more { color:var(--ink); font-weight:600; white-space:nowrap; }
+  dialog#book { border:none; padding:0; width:min(1240px, 94vw); max-height:92vh; background:var(--bg); color:var(--ink);
+                box-shadow:0 30px 80px rgba(0,0,0,.35); }
+  dialog#book::backdrop { background:rgba(29,29,27,.55); }
+  .dlg { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); max-height:92vh; }
+  .dlg-media { background:#e8e5df; padding:36px; display:flex; flex-direction:column; gap:16px; overflow:auto; }
+  .dlg-main { display:flex; align-items:center; justify-content:center; min-height:420px; flex:1; }
+  .dlg-main img { max-width:100%; max-height:62vh; object-fit:contain; box-shadow:0 10px 30px rgba(0,0,0,.2); }
+  .thumbs { display:flex; gap:8px; flex-wrap:wrap; }
+  .thumbs button { border:2px solid transparent; padding:0; background:none; cursor:pointer; width:72px; height:72px; }
+  .thumbs button img { width:100%; height:100%; object-fit:cover; display:block; }
+  .thumbs button[aria-current="true"] { border-color:var(--ink); }
+  .dlg-text { padding:40px 44px 36px; overflow:auto; }
+  .dlg-text .band { margin-bottom:6px; }
+  .dlg-text h2 { font-size:30px; line-height:1.15; margin:0 0 8px; font-weight:600; }
+  .dlg-text .authors { font-size:15px; margin-bottom:20px; }
+  .dlg-text p.desc { font-size:16px; line-height:1.6; margin:0 0 26px; }
+  .dlg-text h4 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:26px 0 10px; font-weight:600; }
+  .facts { display:grid; grid-template-columns:max-content 1fr; gap:6px 20px; margin:0; font-size:14px; }
+  .facts dt { color:var(--mute); }
+  .facts dd { margin:0; }
+  .dlg-text ul { margin:0; padding-left:18px; font-size:14px; line-height:1.6; }
+  .links { display:flex; flex-direction:column; gap:6px; font-size:14px; }
+  .links a { color:var(--ink); }
+  .dlg-close { position:absolute; top:14px; right:16px; width:40px; height:40px; border:none; background:transparent;
+               font-size:28px; line-height:1; cursor:pointer; color:var(--ink); }
+  .dlg-nav { display:flex; justify-content:space-between; margin-top:32px; padding-top:16px; border-top:1px solid var(--line); font-size:14px; }
+  .dlg-nav button { background:none; border:none; cursor:pointer; font:inherit; color:var(--ink); padding:4px 0; }
+  .dlg-nav button:disabled { visibility:hidden; }
+  @media (max-width:860px) { .dlg { grid-template-columns:1fr; max-height:none; } dialog#book { overflow:auto; }
+    .dlg-main { min-height:260px; } .dlg-text { padding:28px 22px; } }
+"""
+
+MODAL_JS = r"""
+<dialog id="book" aria-labelledby="dlg-title">
+  <button class="dlg-close" aria-label="Close">×</button>
+  <div class="dlg">
+    <div class="dlg-media"><div class="dlg-main"><img alt=""></div><div class="thumbs"></div></div>
+    <div class="dlg-text">
+      <div class="band"></div>
+      <h2 id="dlg-title"></h2>
+      <div class="authors"></div>
+      <p class="desc"></p>
+      <div class="sect-facts"><h4>Details</h4><dl class="facts"></dl></div>
+      <div class="sect-contents"><h4>Contents</h4><ul class="contents"></ul></div>
+      <div class="sect-notes"><h4>Notes</h4><ul class="notes"></ul></div>
+      <div class="sect-links"><h4>Links</h4><div class="links"></div></div>
+      <div class="dlg-nav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+  const BOOKS = JSON.parse(document.getElementById('books-data').textContent);
+  const order = [...document.querySelectorAll('a.book')].map(a => a.dataset.id);
+  const dlg = document.getElementById('book');
+  const $ = s => dlg.querySelector(s);
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+  let current = null;
+
+  function show(img, title) {
+    const main = $('.dlg-main img'); main.src = img; main.alt = title;
+    $('.thumbs').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.src === img));
+  }
+  function render(id) {
+    const b = BOOKS[id]; if (!b) return false;
+    current = id;
+    $('.band').textContent = b.series + ' · ' + b.label;
+    $('#dlg-title').textContent = b.title;
+    $('.authors').textContent = b.authors;
+    $('.desc').textContent = b.desc;
+    const imgs = [b.cover, ...b.gallery].filter(Boolean);
+    const thumbs = $('.thumbs'); thumbs.replaceChildren();
+    if (imgs.length > 1) imgs.forEach((src, i) => {
+      const btn = el('button', {type: 'button', title: i ? 'Photo ' + i : 'Cover'}, el('img', {src, alt: '', loading: 'lazy'}));
+      btn.dataset.src = src; btn.onclick = () => show(src, b.title); thumbs.append(btn);
+    });
+    show(imgs[0] || '', b.title);
+    const facts = $('.facts'); facts.replaceChildren();
+    Object.entries(b.facts).forEach(([k, v]) => facts.append(el('dt', {textContent: k}), el('dd', {textContent: v})));
+    $('.sect-facts').hidden = !Object.keys(b.facts).length;
+    for (const key of ['contents', 'notes']) {
+      $('.' + key).replaceChildren(...b[key].map(t => el('li', {textContent: t})));
+      $('.sect-' + key).hidden = !b[key].length;
+    }
+    $('.links').replaceChildren(...b.links.map(([t, href]) => el('a', {href, textContent: t + ' ↗', target: '_blank', rel: 'noopener'})));
+    const i = order.indexOf(id);
+    $('.prev').disabled = i <= 0; $('.next').disabled = i >= order.length - 1;
+    $('.dlg-text').scrollTop = 0; $('.dlg-media').scrollTop = 0;
+    return true;
+  }
+  function open(id, push) {
+    if (!render(id)) return;
+    if (!dlg.open) dlg.showModal();
+    if (push) history.pushState(null, '', '#' + id); else history.replaceState(null, '', '#' + id);
+  }
+  function close() { if (dlg.open) dlg.close(); }
+  dlg.addEventListener('close', () => { if (BOOKS[location.hash.slice(1)]) history.pushState(null, '', location.pathname + location.search); });
+  document.querySelectorAll('a.book').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); open(a.dataset.id, true); }));
+  $('.dlg-close').onclick = close;
+  dlg.addEventListener('click', ev => { if (ev.target === dlg) close(); });
+  const step = d => { const i = order.indexOf(current) + d; if (order[i]) open(order[i], false); };
+  $('.prev').onclick = () => step(-1); $('.next').onclick = () => step(1);
+  dlg.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowLeft') step(-1);
+    if (ev.key === 'ArrowRight') step(1);
+  });
+  const fromHash = () => { const id = location.hash.slice(1); if (BOOKS[id]) open(id, false); else close(); };
+  window.addEventListener('popstate', fromHash);
+  fromHash();
+})();
+</script>
+"""

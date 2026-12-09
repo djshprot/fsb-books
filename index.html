@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FSB Books · Franz Schneider Brakel</title>
+<style>
+  :root { --ink:#1d1d1b; --mute:#77736d; --line:#d9d6d0; --bg:#f4f2ee; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .wrap { max-width:1760px; margin:0 auto; padding:56px 28px 0; }
+  .top h1 { font-size:44px; line-height:1.05; margin:0 0 14px; font-weight:600; letter-spacing:-.01em; }
+  .top p { max-width:1150px; color:var(--mute); margin:0 0 10px; }
+  .logo { display:block; width:300px; max-width:100%; height:auto; color:var(--ink); margin-bottom:30px; }
+  .head { display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; margin-bottom:30px; }
+  .head .logo { margin:0; }
+  nav { display:flex; gap:36px; flex-wrap:wrap; font-size:15px; font-weight:600; }
+  nav a { color:var(--ink); text-decoration:none; padding:6px 0; border-bottom:2px solid transparent; transition:border-color .15s; }
+  nav a:hover { border-bottom-color:var(--ink); }
+  nav a sup { font-size:11px; font-weight:400; color:var(--mute); margin-left:3px; }
+  section { scroll-margin-top:24px; }
+  section { margin-top:72px; }
+  .sec { border-top:2px solid var(--ink); padding-top:14px; margin-bottom:28px;
+ }
+  .sec h2 { margin:0; font-size:26px; font-weight:600; }
+  .sec p { margin:8px 0 0; color:var(--mute); font-size:15px; max-width:1150px; }
+  .grid { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:28px 20px; }
+  @media (max-width:1400px) { .grid { grid-template-columns:repeat(4, minmax(0,1fr)); } }
+  @media (max-width:1000px) { .grid { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+  @media (max-width:760px) { .grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  @media (max-width:480px) { .grid { grid-template-columns:1fr; } }
+  .book { background:var(--card); display:flex; flex-direction:column; }
+  .cover { aspect-ratio:7/10; background:#e8e5df; display:flex; align-items:center; justify-content:center;
+           padding:16px; }
+  .cover img { max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+  .nocover { color:var(--mute); font-size:13px; }
+  .meta { padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
+  .band { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); }
+  .meta h3 { margin:6px 0 4px; font-size:18px; line-height:1.25; font-weight:600; }
+  .authors { font-size:13px; color:var(--mute); margin-bottom:10px; }
+  .meta p { margin:0 0 12px; font-size:14px; line-height:1.5; }
+  .isbn { margin-top:auto; font-size:12px; color:var(--mute); font-variant-numeric:tabular-nums; }
+  footer { margin-top:80px; height:80px; border-top:1px solid var(--line); color:var(--mute); font-size:13px;
+           display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  footer .src { text-align:right; }
+  footer a { color:inherit; }
+  @media (max-width:700px) { .top h1 { font-size:32px; } }
+
+  a.book { color:inherit; text-decoration:none; cursor:pointer; transition:box-shadow .15s, transform .15s; }
+  a.book:hover { box-shadow:0 8px 24px rgba(0,0,0,.10); transform:translateY(-2px); }
+  a.book:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .meta p { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+  .isbn { display:flex; justify-content:space-between; gap:8px; }
+  .more { color:var(--ink); font-weight:600; white-space:nowrap; }
+  dialog#book { border:none; padding:0; width:min(1240px, 94vw); max-height:92vh; background:var(--bg); color:var(--ink);
+                box-shadow:0 30px 80px rgba(0,0,0,.35); }
+  dialog#book::backdrop { background:rgba(29,29,27,.55); }
+  .dlg { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); max-height:92vh; }
+  .dlg-media { background:#e8e5df; padding:36px; display:flex; flex-direction:column; gap:16px; overflow:auto; }
+  .dlg-main { display:flex; align-items:center; justify-content:center; min-height:420px; flex:1; }
+  .dlg-main img { max-width:100%; max-height:62vh; object-fit:contain; box-shadow:0 10px 30px rgba(0,0,0,.2); }
+  .thumbs { display:flex; gap:8px; flex-wrap:wrap; }
+  .thumbs button { border:2px solid transparent; padding:0; background:none; cursor:pointer; width:72px; height:72px; }
+  .thumbs button img { width:100%; height:100%; object-fit:cover; display:block; }
+  .thumbs button[aria-current="true"] { border-color:var(--ink); }
+  .dlg-text { padding:40px 44px 36px; overflow:auto; }
+  .dlg-text .band { margin-bottom:6px; }
+  .dlg-text h2 { font-size:30px; line-height:1.15; margin:0 0 8px; font-weight:600; }
+  .dlg-text .authors { font-size:15px; margin-bottom:20px; }
+  .dlg-text p.desc { font-size:16px; line-height:1.6; margin:0 0 26px; }
+  .dlg-text h4 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:26px 0 10px; font-weight:600; }
+  .facts { display:grid; grid-template-columns:max-content 1fr; gap:6px 20px; margin:0; font-size:14px; }
+  .facts dt { color:var(--mute); }
+  .facts dd { margin:0; }
+  .dlg-text ul { margin:0; padding-left:18px; font-size:14px; line-height:1.6; }
+  .links { display:flex; flex-direction:column; gap:6px; font-size:14px; }
+  .links a { color:var(--ink); }
+  .dlg-close { position:absolute; top:14px; right:16px; width:40px; height:40px; border:none; background:transparent;
+               font-size:28px; line-height:1; cursor:pointer; color:var(--ink); }
+  .dlg-nav { display:flex; justify-content:space-between; margin-top:32px; padding-top:16px; border-top:1px solid var(--line); font-size:14px; }
+  .dlg-nav button { background:none; border:none; cursor:pointer; font:inherit; color:var(--ink); padding:4px 0; }
+  .dlg-nav button:disabled { visibility:hidden; }
+  @media (max-width:860px) { .dlg { grid-template-columns:1fr; max-height:none; } dialog#book { overflow:auto; }
+    .dlg-main { min-height:260px; } .dlg-text { padding:28px 22px; } }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="head">
+      <svg xmlns="http://www.w3.org/2000/svg" class="logo" role="img" aria-label="FSB Books" viewBox="0 0 314.62 38" version="1.1"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-1117.000000, -44.000000)"><path d="M1260.93283,44 C1269.75849,44 1270.9075,49.8589091 1270.75066,54.6288392 L1270.75066,54.6288392 L1270.75066,54.6293706 L1265.52833,54.6293706 C1265.47667,52.9701259 1265.21545,47.8372028 1260.5153,47.8372028 C1257.69564,47.8372028 1255.39762,49.8591748 1255.39762,52.9701259 C1255.39762,56.2883497 1257.22565,57.3770629 1264.84984,61.8360839 C1269.75849,64.6876783 1270.80285,67.6429091 1270.80285,71.3759441 C1270.80285,74.5905315 1270.01971,77.0273147 1268.34852,78.7901958 C1265.58052,81.7456923 1261.14186,81.8493287 1259.78435,81.8493287 L1259.61644,81.8490705 C1258.01692,81.8423587 1252.75355,81.6611396 1250.54116,76.7682238 C1250.07117,75.6795105 1249.49654,73.6054545 1249.60119,70.2872308 L1249.60119,70.2872308 L1254.82298,70.2872308 C1254.77079,72.1019301 1254.61448,77.8051189 1260.0975,77.8051189 C1263.12619,77.8051189 1265.52833,75.7310629 1265.52833,72.2573846 C1265.52833,68.4725315 1263.75329,67.4356364 1257.74783,63.8580559 C1252.78645,60.9025594 1250.38432,58.4657762 1250.38432,53.5401259 C1250.38432,46.8515944 1255.13666,44 1260.93283,44 Z M1245.23907,44.4666294 L1245.23907,48.3553846 L1233.69786,48.3553846 L1233.69786,60.6952867 L1244.2991,60.6952867 L1244.2991,64.5837762 L1233.69786,64.5837762 L1233.69786,81.3826993 L1228.52773,81.3826993 L1228.52773,44.4666294 L1245.23907,44.4666294 Z M1285.54164,44.4666294 C1290.60686,44.4666294 1293.06171,44.9850769 1295.15016,46.9554965 C1297.39572,49.0811049 1297.81352,52.2956923 1297.81352,54.0585734 C1297.81352,60.9025594 1293.06171,62.0951748 1290.92054,62.6136224 C1293.11391,62.872979 1298.85788,63.4432448 1298.85788,71.2204895 C1298.85788,76.560951 1296.29891,78.6868252 1294.9414,79.6719021 C1293.58389,80.6048951 1291.75586,81.3826993 1287.5257,81.3826993 L1287.5257,81.3826993 L1277.65649,81.3826993 L1277.65649,44.4666294 Z M1122.17469,44.4711469 C1125.03262,44.4711469 1127.34938,46.7782517 1127.34938,49.624 L1127.34938,66.9017762 C1127.34938,69.2067552 1129.22612,71.0753986 1131.541,71.0753986 L1186.17606,71.0753986 C1189.03399,71.0753986 1191.35075,73.3825035 1191.35075,76.2282517 C1191.35075,79.074 1189.03399,81.3811049 1186.17606,81.3811049 L1129.93672,81.3811049 C1122.79215,81.3811049 1117.00054,75.6141399 1117.00054,68.4999021 L1117,49.6242657 C1117,46.7782517 1119.31675,44.4711469 1122.17469,44.4711469 Z M1285.17576,64.5837762 L1282.82609,64.5837762 L1282.82609,77.4942098 L1285.56012,77.4940198 C1287.59554,77.4909805 1289.39958,77.4393122 1290.97246,76.560951 C1292.43462,75.7831469 1293.79212,74.0720839 1293.79212,71.065035 C1293.79212,69.5096923 1293.37459,67.2799161 1291.44245,65.8282098 C1290.1366,64.8431329 1288.7269,64.5837762 1285.17576,64.5837762 L1285.17576,64.5837762 Z M1285.17576,48.3553846 L1282.82636,48.3553846 L1282.82636,60.7989231 L1285.48107,60.798144 C1286.60667,60.7903537 1288.76019,60.7046599 1290.13687,59.762028 C1291.9649,58.4657762 1292.74803,56.1326294 1292.74803,54.3179301 C1292.74803,52.8662238 1292.27804,51.1033427 1291.02492,49.910993 C1290.29344,49.185007 1289.09224,48.3553846 1285.17576,48.3553846 L1285.17576,48.3553846 Z" fill="currentcolor"/></g></g><path fill="currentcolor" d="M200.61797752808988 37.33V0.5300000000000011H208.42247191011236Q212.24719101123594 0.5300000000000011 214.28876404494383 1.0468539325842698Q216.3303370786517 1.5637078651685385 217.93258426966293 3.0108988764044966Q220.5685393258427 5.543483146067416 220.5685393258427 10.09179775280899Q220.5685393258427 12.055842696629213 220.0258426966292 13.554719101123595Q219.48314606741573 15.053595505617977 218.8112359550562 15.880561797752808Q218.13932584269662 16.70752808988764 217.00224719101124 17.353595505617974Q215.86516853932585 17.999662921348314 215.27078651685395 18.18056179775281Q214.676404494382 18.361460674157303 213.74606741573035 18.619887640449438Q215.038202247191 18.723258426966293 215.9685393258427 18.981685393258427Q216.8988764044944 19.24011235955056 218.39775280898877 20.04123595505618Q219.89662921348315 20.842359550561795 220.74943820224718 22.677191011235955Q221.60224719101123 24.51202247191011 221.60224719101123 27.199662921348313Q221.60224719101123 32.885056179775276 217.7258426966292 35.624382022471906Q215.29662921348313 37.33 210.3865168539326 37.33ZM208.06067415730337 33.453595505617976Q212.1438202247191 33.453595505617976 213.79775280898878 32.523258426966294Q216.58876404494382 30.921011235955056 216.58876404494382 27.044606741573034Q216.58876404494382 23.581685393258425 214.2629213483146 21.82438202247191Q213.28089887640448 21.100786516853933 211.98876404494382 20.842359550561795Q210.69662921348313 20.58393258426966 208.06067415730337 20.58393258426966H205.73483146067414V33.453595505617976ZM208.06067415730337 16.810898876404494Q211.3685393258427 16.810898876404494 212.97078651685393 15.777191011235953Q214.15955056179774 15.00191011235955 214.8573033707865 13.399662921348314Q215.55505617977528 11.797415730337079 215.55505617977528 10.350224719101124Q215.55505617977528 7.6108988764044945 213.8494382022472 5.956966292134833Q212.2988764044944 4.4064044943820235 208.06067415730337 4.4064044943820235H205.73483146067414V16.810898876404494Z M236.02247191011236 37.69179775280899Q229.82022471910113 37.69179775280899 228.11460674157303 32.78168539325843Q226.8741573033708 29.31876404494382 226.8741573033708 24.098539325842694Q226.8741573033708 16.397415730337077 229.6134831460674 13.29629213483146Q231.62921348314606 11.022134831460672 236.02247191011236 11.022134831460672Q241.24269662921347 11.022134831460672 243.25842696629212 14.536741573033709Q245.06741573033707 17.637865168539324 245.06741573033707 24.150224719101125Q245.06741573033707 30.86932584269663 243.05168539325842 34.28056179775281Q241.03595505617977 37.69179775280899 236.02247191011236 37.69179775280899ZM235.97078651685393 34.177191011235955Q237.2629213483146 34.177191011235955 238.11573033707865 33.35022471910112Q238.9685393258427 32.523258426966294 239.30449438202248 30.895168539325844Q239.64044943820224 29.26707865168539 239.74382022471912 28.00078651685393Q239.84719101123596 26.73449438202247 239.84719101123596 24.822134831460673Q239.84719101123596 19.136741573033706 238.9943820224719 16.78505617977528Q238.14157303370786 14.433370786516853 235.97078651685393 14.433370786516853Q233.6449438202247 14.433370786516853 232.86966292134832 16.965955056179773Q232.0943820224719 19.550224719101124 232.0943820224719 24.977191011235952Q232.0943820224719 29.525505617977526 232.86966292134832 31.85134831460674Q233.69662921348313 34.177191011235955 235.97078651685393 34.177191011235955Z M258.8674157303371 37.69179775280899Q252.66516853932586 37.69179775280899 250.95955056179776 32.78168539325843Q249.71910112359552 29.31876404494382 249.71910112359552 24.098539325842694Q249.71910112359552 16.397415730337077 252.45842696629214 13.29629213483146Q254.4741573033708 11.022134831460672 258.8674157303371 11.022134831460672Q264.0876404494382 11.022134831460672 266.10337078651685 14.536741573033709Q267.9123595505618 17.637865168539324 267.9123595505618 24.150224719101125Q267.9123595505618 30.86932584269663 265.89662921348315 34.28056179775281Q263.8808988764045 37.69179775280899 258.8674157303371 37.69179775280899ZM258.81573033707866 34.177191011235955Q260.1078651685393 34.177191011235955 260.9606741573034 33.35022471910112Q261.8134831460674 32.523258426966294 262.1494382022472 30.895168539325844Q262.485393258427 29.26707865168539 262.58876404494384 28.00078651685393Q262.6921348314607 26.73449438202247 262.6921348314607 24.822134831460673Q262.6921348314607 19.136741573033706 261.83932584269667 16.78505617977528Q260.9865168539326 14.433370786516853 258.81573033707866 14.433370786516853Q256.48988764044947 14.433370786516853 255.71460674157305 16.965955056179773Q254.93932584269663 19.550224719101124 254.93932584269663 24.977191011235952Q254.93932584269663 29.525505617977526 255.71460674157305 31.85134831460674Q256.5415730337079 34.177191011235955 258.81573033707866 34.177191011235955Z M273.8561797752809 37.33V0.5300000000000011H278.97303370786517V22.444606741573033L286.20898876404493 11.590674157303372H291.5325842696629L284.14157303370786 22.444606741573033L292.41123595505616 37.33H286.9325842696629L278.97303370786517 23.01314606741573V37.33Z M303.2134831460674 37.69179775280899Q294.63370786516856 37.69179775280899 295.1505617977528 29.26707865168539H300.26741573033706Q300.26741573033706 33.970449438202245 303.62696629213485 33.970449438202245Q305.0741573033708 33.970449438202245 305.9269662921348 32.91089887640449Q306.7797752808989 31.85134831460674 306.7797752808989 30.559213483146067Q306.7797752808989 28.95696629213483 305.48764044943823 27.923258426966292Q304.1955056179775 26.88955056179775 300.52584269662924 24.977191011235952Q299.28539325842695 24.305280898876404 298.40674157303374 23.68505617977528Q297.5280898876405 23.064831460674156 296.6752808988764 21.617640449438202Q295.82247191011237 20.170449438202247 295.82247191011237 18.309775280898876Q295.82247191011237 15.208651685393257 297.94157303370787 13.115393258426964Q300.06067415730337 11.022134831460672 304.04044943820224 11.022134831460672Q306.15955056179774 11.022134831460672 307.65842696629215 11.694044943820224Q309.1573033707865 12.365955056179775 309.8808988764045 13.192921348314606Q310.6044943820225 14.019887640449436 310.9921348314607 15.260337078651684Q311.37977528089885 16.500786516853932 311.4314606741573 17.121011235955056Q311.48314606741576 17.74123595505618 311.48314606741576 18.464831460674155H306.4696629213483Q306.4696629213483 14.898539325842695 303.62696629213485 14.898539325842695Q302.0247191011236 14.898539325842695 301.37865168539327 15.854719101123594Q300.73258426966294 16.810898876404494 300.73258426966294 17.74123595505618Q300.73258426966294 19.136741573033706 301.71460674157305 19.963707865168537Q302.69662921348316 20.79067415730337 305.7977528089888 22.444606741573033Q307.29662921348313 23.271573033707867 308.1494382022472 23.814269662921348Q309.00224719101124 24.356966292134828 310.0359550561798 25.287303370786514Q311.0696629213483 26.2176404494382 311.5348314606741 27.380561797752808Q312.0 28.543483146067416 312.0 30.042359550561798Q312.0 33.815393258426965 309.67415730337075 35.75359550561798Q307.34831460674155 37.69179775280899 303.2134831460674 37.69179775280899Z"/></svg>
+      <nav aria-label="Series">
+        <a href="#edition">FSB Edition<sup>16</sup></a>
+        <a href="#wege">Wege zur Architektur<sup>13</sup></a>
+        <a href="#extra">Other<sup>1</sup></a>
+      </nav>
+    </div>
+    <p>The publishing programme of FSB, the door-handle maker from Brakel in Westphalia. In 1986, asked to design a new catalogue, Otl Aicher told managing director Jürgen W. Braun to first work out what the company stood for. The result was “Greifen und Griffe”, the first book of the FSB Edition. From 2004 the architecture series Wege zur Architektur carried the tradition on.</p>
+  </div>
+  
+  <section id="edition">
+    <header class="sec">
+      <h2>FSB Edition</h2>
+      <p>1987–2000. Sixteen volumes on the hand, gripping, the door handle and design. Published by Verlag der Buchhandlung Walther König, Cologne; designed in the system of Otl Aicher and Sepp Landsbek.</p>
+    </header>
+    <div class="grid">
+    <a class="book" href="#ed01" data-id="ed01">
+      <div class="cover"><img src="covers/ed01.jpg" alt="Cover: Greifen und Griffe" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 1 · 1987</div>
+        <h3>Greifen und Griffe</h3>
+        <div class="authors">Otl Aicher, Robert Kuhn</div>
+        <p>The first volume of the series: Otl Aicher and Robert Kuhn on the grasping hand and the form of door handles. Foreword by Jürgen W. Braun, drawings by Reinfriede Bettrich, photos by Wilfried Petzi. 79 pages, richly illustrated; a second edition followed in 1995.</p>
+        <div class="isbn"><span>ISBN 3-88375-061-1</span><span class="more">3 photos →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed02" data-id="ed02">
+      <div class="cover"><img src="covers/ed02.jpg" alt="Cover: Türklinken. Workshop in Brakel" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 2 · 1987</div>
+        <h3>Türklinken. Workshop in Brakel</h3>
+        <div class="authors">Otl Aicher, Jürgen W. Braun, Siegfried Gronert; photos by Timm Rautert</div>
+        <p>Documents the 1986 workshop at which FSB invited Mario Botta, Peter Eisenman, Arata Isozaki, Hans Hollein, Alessandro Mendini, Dieter Rams and others to design door handles. Black-and-white photos by Timm Rautert, design by Sepp Landsbek. Silver hardcover, 79 pages; also published in English as “Door Handles. Workshop in Brakel”.</p>
+        <div class="isbn"><span>ISBN 3-88375-072-7</span><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed03" data-id="ed03">
+      <div class="cover"><img src="covers/ed03.jpg" alt="Cover: Johannes Potente, Brakel · Design der 50er Jahre" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 3 · 1989</div>
+        <h3>Johannes Potente, Brakel · Design der 50er Jahre</h3>
+        <div class="authors">Aicher, Braun, Gronert, Kuhn, Rams, Schönwandt</div>
+        <p>On Johannes Potente, the Brakel craftsman who created FSB’s classic door handles of the 1950s. Texts by Otl Aicher, Jürgen W. Braun, Siegfried Gronert, Robert Kuhn, Dieter Rams and Rudolf Schönwandt. 83 pages, black-and-white illustrations.</p>
+        <div class="isbn"><span>ISBN 3-88375-090-5</span><span class="more">3 photos →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed04" data-id="ed04">
+      <div class="cover"><img src="covers/ed04.jpg" alt="Cover: Zugänge – Ausgänge · Der Baum, Das Haus, Der Himmel" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 4 · 1989</div>
+        <h3>Zugänge – Ausgänge · Der Baum, Das Haus, Der Himmel</h3>
+        <div class="authors">Peter Maiwald; texts by Jürgen W. Braun, Marcel Reich-Ranicki</div>
+        <p>A volume of poetry: Peter Maiwald’s poems in three cycles (“The Tree”, “The House”, “The Sky”) with texts by Marcel Reich-Ranicki and Jürgen W. Braun. Made as a leporello in a black cover with a door-handle drawing, in a white slipcase; edition of 1,354 copies.</p>
+        <div class="isbn"><span>ISBN 3-88375-107-3</span><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed05" data-id="ed05">
+      <div class="cover"><img src="covers/ed05.jpg" alt="Cover: Zugänge – Ausgänge · Fotos von Timm Rautert" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 5 · 1990</div>
+        <h3>Zugänge – Ausgänge · Fotos von Timm Rautert</h3>
+        <div class="authors">Timm Rautert; texts by Otl Aicher, Jürgen Becker, Wolfgang Pehnt</div>
+        <p>A photobook about doors, entrances and exits, with black-and-white pictures by Timm Rautert. Texts by Otl Aicher, Jürgen Becker and Wolfgang Pehnt; chapters “Inside and Outside”, “Open or Closed?”, “Word Pictures”, “Pictures to Think With”. 95 pages.</p>
+        <div class="isbn"><span>ISBN 3-88375-127-8</span><span class="more">2 photos →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed06" data-id="ed06">
+      <div class="cover"><img src="covers/ed06.jpg" alt="Cover: Türdrücker der Moderne · Eine Designgeschichte" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 6 · 1991</div>
+        <h3>Türdrücker der Moderne · Eine Designgeschichte</h3>
+        <div class="authors">Siegfried Gronert</div>
+        <p>A design history of the door handle in the modern era — from Art Nouveau and the Bauhaus to “Das Neue Frankfurt”. Written by Siegfried Gronert from an idea by Otl Aicher and Jürgen W. Braun. 96 pages, many black-and-white documentary illustrations.</p>
+        <div class="isbn"><span>ISBN 3-88375-136-7</span><span class="more">4 photos →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed07" data-id="ed07">
+      <div class="cover"><img src="covers/ed07.jpg" alt="Cover: Annentag in Brakel · Ein deutsches Volksfest" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 7 · 1992</div>
+        <h3>Annentag in Brakel · Ein deutsches Volksfest</h3>
+        <div class="authors">Bernd Müllender; photos by Rudi Meisel, Timm Rautert, Michael Wolf</div>
+        <p>A photo reportage on St. Anne’s Day, the folk festival of Brakel, FSB’s home town. Photographs by Rudi Meisel, Timm Rautert and Michael Wolf, reportage by Bernd Müllender, texts by Eugen Drewermann, Herbert Engemann and Peter Maiwald. 103 pages.</p>
+        <div class="isbn"><span>ISBN 3-88375-157-X</span><span class="more">2 photos →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed08" data-id="ed08">
+      <div class="cover"><img src="covers/ed08.jpg" alt="Cover: Übergriff" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 8 · 1993</div>
+        <h3>Übergriff</h3>
+        <div class="authors">Students of HfG Karlsruhe, led by Gunter Rambow; texts by Peter Sloterdijk, Heinrich Klotz, Jürgen W. Braun</div>
+        <p>A book project by students of the Karlsruhe University of Arts and Design under Gunter Rambow, with commentary by Peter Sloterdijk, Heinrich Klotz and Jürgen W. Braun. Photographs of door handles are layered over other images and texts printed on tipped-in translucent sheets. About 145 pages, transparent dust jacket.</p>
+        <div class="isbn"><span>ISBN 3-88375-179-0</span><span class="more">4 photos →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed09" data-id="ed09">
+      <div class="cover"><img src="covers/ed09.jpg" alt="Cover: Das Türklinken-Chaos · The Doorhandle Disaster · Le chaos de la poignée de porte" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 9 · 1994</div>
+        <h3>Das Türklinken-Chaos · The Doorhandle Disaster · Le chaos de la poignée de porte</h3>
+        <div class="authors">Klaus Imbeck</div>
+        <p>An illustrated story by graphic artist and computer enthusiast Klaus Imbeck, whom FSB sent into the “virtual world of design” to find out what a sensible door handle looks like in cyberspace — and whether its inhabitants know Otl Aicher’s “Four Commandments of Gripping”. In German, English and French; 104 pages, hardcover; one of the “Most Beautiful German Books of 1994”.</p>
+        <div class="isbn"><span>ISBN 3-88375-196-0</span><span class="more">4 photos →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed10" data-id="ed10">
+      <div class="cover"><img src="covers/ed10.jpg" alt="Cover: Visuelle Kommunikation · Bausteine, Realisationen" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 10 · 1995</div>
+        <h3>Visuelle Kommunikation · Bausteine, Realisationen</h3>
+        <div class="authors">Otl Aicher, Sepp Landsbek, Jürgen W. Braun</div>
+        <p>On FSB’s visual communication — its building blocks and their realisations — with texts by Otl Aicher, Sepp Landsbek and Jürgen W. Braun. Many practical examples and illustrations, mostly of FSB door handles; with a catalogue of works and a bibliography. 95 pages.</p>
+        <div class="isbn"><span>ISBN 3-88375-197-9</span><span class="more">6 photos →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed11" data-id="ed11">
+      <div class="cover"><img src="covers/ed11.jpg" alt="Cover: Hand und Griff · Ausstellung Wien 1951 · Walter Zeischegg, Carl Auböck" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 11 · 1995</div>
+        <h3>Hand und Griff · Ausstellung Wien 1951 · Walter Zeischegg, Carl Auböck</h3>
+        <div class="authors">Andrea Scholtz</div>
+        <p>Andrea Scholtz on the 1951 Vienna exhibition “Hand and Handle” and on the door-handle design pioneers Walter Zeischegg and Carl Auböck. Idea by Otl Aicher and Jürgen W. Braun, design by Sepp Landsbek. 107 pages, richly illustrated, hardcover.</p>
+        <div class="isbn"><span>ISBN 3-88375-217-7</span><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed12" data-id="ed12">
+      <div class="cover"><img src="covers/ed12.jpg" alt="Cover: Gesten" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 12 · 1996</div>
+        <h3>Gesten</h3>
+        <div class="authors">Photography students of HGB Leipzig, led by Timm Rautert</div>
+        <p>A photo project by photography students of the Leipzig Academy of Visual Arts under Timm Rautert, born from the publisher’s long-held wish for a reportage on “working hands”: the pictures are about gestures and hands. Texts include Katharina Behling and Vilém Flusser. 129 pages, hardcover with dust jacket.</p>
+        <div class="isbn"><span>ISBN 3-88375-231-2</span><span class="more">5 photos →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed13" data-id="ed13">
+      <div class="cover"><img src="covers/ed13.jpg" alt="Cover: Vom Mythos des Funktionalismus" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 13 · 1997</div>
+        <h3>Vom Mythos des Funktionalismus</h3>
+        <div class="authors">Bernhard E. Bürdek, Reinhard Kiehl, Florian P. Fischer, Jürgen W. Braun</div>
+        <p>Essays on the “myth of functionalism” in design, with drawings by Reinfriede Bettrich and Hans Hollein. The chapters trace the history of everyday things: type and writing tools, chairs, the telephone, clocks, the bicycle, lamps, glasses, cutlery, shoes and cars. 95 pages.</p>
+        <div class="isbn"><span>ISBN 3-88375-270-3</span><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed14" data-id="ed14">
+      <div class="cover"><img src="covers/ed14.jpg" alt="Cover: Das virtuelle Haus" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 14 · 1998</div>
+        <h3>Das virtuelle Haus</h3>
+        <div class="authors">Eisenman, Herzog, Ito, Libeskind, Nouvel et al.</div>
+        <p>Documentation of a workshop FSB organised with Peter Eisenman. Architects and philosophers — Jacques Herzog, Toyo Ito, Daniel Libeskind, Jean Nouvel, Rebecca Horn, John Rajchman and others — reflect on the “virtual house”. 166 pages in German, English and French, board cover with glassine jacket.</p>
+        <div class="isbn"><span>ISBN 3-88375-308-4</span><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed15" data-id="ed15">
+      <div class="cover"><img src="covers/ed15.jpg" alt="Cover: Links – Rechts · Ein Buch über Händigkeit" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 15 · 1999</div>
+        <h3>Links – Rechts · Ein Buch über Händigkeit</h3>
+        <div class="authors">Andrea Scholtz</div>
+        <p>Andrea Scholtz on right- and left-handedness: where left-handers come from, why the share of right-handers is falling, “nine famous left-handers”, hand dominance and the “left-handed world of things”. 104 pages with black-and-white illustrations.</p>
+        <div class="isbn"><span>ISBN 3-88375-325-4</span><span class="more">2 photos →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#ed16" data-id="ed16">
+      <div class="cover"><img src="covers/ed16.jpg" alt="Cover: Le Corbusiers Hände · Les Mains de Le Corbusier" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 16 · 2000</div>
+        <h3>Le Corbusiers Hände · Les Mains de Le Corbusier</h3>
+        <div class="authors">André Wogenscky</div>
+        <p>A memoir by the architect André Wogenscky, who worked with Le Corbusier for some thirty years — first as an assistant, later as a colleague and friend. Le Corbusier’s hands are the thread running through its short reflective chapters. Illustrated with Le Corbusier’s drawings of hands; in German and French, 103 pages, silver binding.</p>
+        <div class="isbn"><span>ISBN 3-88375-326-2</span><span class="more">Details →</span></div>
+      </div>
+    </a>
+    </div>
+  </section>
+  
+  <section id="wege">
+    <header class="sec">
+      <h2>Wege zur Architektur</h2>
+      <p>2004–2018. The annual “Speech on Architecture” at the “Wege durch das Land” festival in East Westphalia-Lippe, each published by FSB as a book. Private printings, no ISBN.</p>
+    </header>
+    <div class="grid">
+    <a class="book" href="#wa01" data-id="wa01">
+      <div class="cover"><img src="covers/wa01.jpg" alt="Cover: Atmosphären" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 1 · 2004</div>
+        <h3>Atmosphären</h3>
+        <div class="authors">Peter Zumthor</div>
+        <p>Peter Zumthor’s lecture of 1 June 2003 in the Kunstscheune of Schloss Wendlinghausen at the “Wege durch das Land” festival, on what makes up the “atmosphere” of architecture — the things and surroundings around us. The first volume of the series, 73 pages. Shown here is the cover of the 2006 Birkhäuser reissue; no image of the FSB edition’s cover could be found.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa02" data-id="wa02">
+      <div class="cover"><img src="covers/wa02.jpg" alt="Cover: Architektur und Gedächtnis" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 2 · 2005</div>
+        <h3>Architektur und Gedächtnis</h3>
+        <div class="authors">Mario Botta</div>
+        <p>Mario Botta in conversation with Brigitte Labs-Ehlert, founder of the “Wege durch das Land” festival, on architecture and memory. A limited private printing by FSB; 109 pages in German, English and Italian.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa03" data-id="wa03">
+      <div class="cover"><img src="covers/wa03.jpg" alt="Cover: Rundbau in Hombroich" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 3 · 2006</div>
+        <h3>Rundbau in Hombroich</h3>
+        <div class="authors">Oliver Kruse</div>
+        <p>A talk by sculptor Oliver Kruse (2 July 2005, Gut Böckel) on the round building at Hombroich. Kruse, a student of Erwin Heerich, works in a studio at the Raketenstation Hombroich. 80 pages, in German and English.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa04" data-id="wa04">
+      <div class="cover"><img src="covers/wa04.jpg" alt="Cover: Structure and Creativity · Struktur und Kreativität" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 4 · 2007</div>
+        <h3>Structure and Creativity · Struktur und Kreativität</h3>
+        <div class="authors">Robert Wilson</div>
+        <p>Documents the lecture-performance director and artist Robert Wilson gave to some 350 architects; the layout separates what Wilson did from what he said. 65 pages plus 4 inserted cards, in German and English.</p>
+        <div class="isbn"><span class="more">1 photos →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa05" data-id="wa05">
+      <div class="cover"><img src="covers/wa05.jpg" alt="Cover: Megascale, Ordnung und Komplexität" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 5 · 2009</div>
+        <h3>Megascale, Ordnung und Komplexität</h3>
+        <div class="authors">Moshe Safdie</div>
+        <p>Moshe Safdie’s talk (27 July 2008, Schloss Hämelschenburg) on architecture at a very large scale, order and complexity. 136 pages with illustrations and plans, in German and English; published March 2009.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa06" data-id="wa06">
+      <div class="cover"><img src="covers/wa06.jpg" alt="Cover: Spiel der Gegensätze · The Play of Opposites" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 6 · 2009</div>
+        <h3>Spiel der Gegensätze · The Play of Opposites</h3>
+        <div class="authors">SANAA — Kazuyo Sejima, Ryue Nishizawa</div>
+        <p>Ryue Nishizawa’s 2008 lecture on the interplay of inside and outside space and on crossing the boundaries between them. 112 pages, in German, English and Japanese.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa07" data-id="wa07">
+      <div class="cover"><img src="covers/wa07.jpg" alt="Cover: Bauen wie im Traum · Künstlerhäuser von Junker bis Domenig" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 7 · 2010</div>
+        <h3>Bauen wie im Traum · Künstlerhäuser von Junker bis Domenig</h3>
+        <div class="authors">Bettina Rudhof, Christine Longère</div>
+        <p>Published with the festival’s 2010 exhibition at the Junkerhaus museum in Lemgo — on houses artists built for themselves, from Karl Junker to Günther Domenig. 143 pages, in German and English.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa08" data-id="wa08">
+      <div class="cover"><img src="covers/wa08.jpg" alt="Cover: Ein Haus braucht ein »Zentrum«" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 8 · 2013</div>
+        <h3>Ein Haus braucht ein »Zentrum«</h3>
+        <div class="authors">Eduardo Souto de Moura</div>
+        <p>Pritzker Prize laureate Eduardo Souto de Moura in conversation with Brigitte Labs-Ehlert, recorded in Porto on 13 August 2012. 136 pages, in German, Portuguese and English; second edition 2015.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa09" data-id="wa09">
+      <div class="cover"><img src="covers/wa09.jpg" alt="Cover: Vom Entwurf zum Bauwerk · De las trazas a la fábrica" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 9 · 2014</div>
+        <h3>Vom Entwurf zum Bauwerk · De las trazas a la fábrica</h3>
+        <div class="authors">Rafael Moneo</div>
+        <p>Rafael Moneo on the architect’s path from design to finished building. 144 pages, in Spanish, German and English; a limited private printing by FSB.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa10" data-id="wa10">
+      <div class="cover"><img src="covers/wa10.jpg" alt="Cover: Das Haus ein Instrument" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 10 · 2015</div>
+        <h3>Das Haus ein Instrument</h3>
+        <div class="authors">Sami Rintala, Dagur Eggertsson</div>
+        <p>The architects of Rintala Eggertsson in conversation with Brigitte Labs-Ehlert (Oslo, 17 August 2015) on the house as an “instrument”. 160 pages, in German, Norwegian and English.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa11" data-id="wa11">
+      <div class="cover"><img src="covers/wa11.jpg" alt="Cover: Geographien · Geographies" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 11 · 2016</div>
+        <h3>Geographien · Geographies</h3>
+        <div class="authors">David Adjaye</div>
+        <p>David Adjaye’s contribution to the “Wege durch das Land” festival, edited by Peter Allison. 128 pages with illustrations and a map, in German and English.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa12" data-id="wa12">
+      <div class="cover"><img src="covers/wa12.jpg" alt="Cover: Wissen bauen, Gemeinschaft bauen" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 12 · 2017</div>
+        <h3>Wissen bauen, Gemeinschaft bauen</h3>
+        <div class="authors">Anupama Kundoo</div>
+        <p>Indian architect Anupama Kundoo’s talk “Building Knowledge, Building Community”. 157 pages, in German, English and Bengali.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    <a class="book" href="#wa13" data-id="wa13">
+      <div class="cover"><img src="covers/wa13.jpg" alt="Cover: Die Architektur der Anderen" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">Vol. 13 · 2018</div>
+        <h3>Die Architektur der Anderen</h3>
+        <div class="authors">Tatiana Bilbao</div>
+        <p>The final volume: Mexican architect Tatiana Bilbao’s lecture (21 July 2017, MARTa Herford) on infrastructure in Jalisco, a botanical garden in north-western Mexico and social housing. Also a portrait, an interview and an overview of twelve projects; 167 pages, in German, Spanish and English.</p>
+        <div class="isbn"><span class="more">Details →</span></div>
+      </div>
+    </a>
+    </div>
+  </section>
+  
+  <section id="extra">
+    <header class="sec">
+      <h2>Other publications</h2>
+      <p>Books outside the numbered series.</p>
+    </header>
+    <div class="grid">
+    <a class="book" href="#ex01" data-id="ex01">
+      <div class="cover"><img src="covers/ex01.jpg" alt="Cover: Die Sprache der Hände" loading="lazy"></div>
+      <div class="meta">
+        <div class="band">No. 1 · 2005</div>
+        <h3>Die Sprache der Hände</h3>
+        <div class="authors">Jürgen W. Braun (ed.)</div>
+        <p>A “book for reading and browsing” with the best material from the sixteen volumes of the FSB Edition, selected and annotated by Jürgen W. Braun. Published by Hermann Schmidt, Mainz.</p>
+        <div class="isbn"><span>ISBN 3-87439-695-9</span><span class="more">3 photos →</span></div>
+      </div>
+    </a>
+    </div>
+  </section>
+  <footer>
+    <div class="copy">© 2026 Pavel Paulau</div>
+    <div class="src">Sources: <a href="https://de.wikipedia.org/wiki/FSB_(Hersteller)">de.wikipedia — FSB (Hersteller)</a>,
+    <a href="https://www.fsb.de">fsb.de</a>, <a href="https://books.design/us/serie/fsb-franz-schneider-brakel/">books.design</a>,
+    ZVAB/AbeBooks listings. Covers are photos and scans of copies.</div>
+  </footer>
+</div>
+<script type="application/json" id="books-data">{"ed01": {"id": "ed01", "series": "FSB Edition", "label": "Vol. 1 · 1987", "title": "Greifen und Griffe", "authors": "Otl Aicher, Robert Kuhn", "desc": "The first volume of the series: Otl Aicher and Robert Kuhn on the grasping hand and the form of door handles. Foreword by Jürgen W. Braun, drawings by Reinfriede Bettrich, photos by Wilfried Petzi. 79 pages, richly illustrated; a second edition followed in 1995.", "cover": "covers/ed01.jpg", "gallery": ["gallery/ed01-1.jpg", "gallery/ed01-2.jpg", "gallery/ed01-3.jpg"], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "79", "Format": "approx. 29.5 × 21 cm", "Binding": "Hardcover, bronze-printed cover", "Credits": "Foreword: Jürgen W. Braun · Drawings: Reinfriede Bettrich · Photos: Wilfried Petzi · Design: Sepp Landsbek", "ISBN": "3-88375-061-1"}, "contents": [], "notes": ["Second edition 1995."], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883750611"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883750611"], ["books.design", "https://books.design/us/otl-aicher/greifen-und-griffe/"]]}, "ed02": {"id": "ed02", "series": "FSB Edition", "label": "Vol. 2 · 1987", "title": "Türklinken. Workshop in Brakel", "authors": "Otl Aicher, Jürgen W. Braun, Siegfried Gronert; photos by Timm Rautert", "desc": "Documents the 1986 workshop at which FSB invited Mario Botta, Peter Eisenman, Arata Isozaki, Hans Hollein, Alessandro Mendini, Dieter Rams and others to design door handles. Black-and-white photos by Timm Rautert, design by Sepp Landsbek. Silver hardcover, 79 pages; also published in English as “Door Handles. Workshop in Brakel”.", "cover": "covers/ed02.jpg", "gallery": [], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "79", "Binding": "Silver hardcover", "Credits": "Photos: Timm Rautert · Design: Sepp Landsbek", "ISBN": "3-88375-072-7"}, "contents": [], "notes": ["Workshop participants included Mario Botta, Peter Eisenman, Arata Isozaki, Hans Hollein, Alessandro Mendini and Dieter Rams.", "English edition: “Door Handles. Workshop in Brakel”."], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883750727"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883750727"]]}, "ed03": {"id": "ed03", "series": "FSB Edition", "label": "Vol. 3 · 1989", "title": "Johannes Potente, Brakel · Design der 50er Jahre", "authors": "Aicher, Braun, Gronert, Kuhn, Rams, Schönwandt", "desc": "On Johannes Potente, the Brakel craftsman who created FSB’s classic door handles of the 1950s. Texts by Otl Aicher, Jürgen W. Braun, Siegfried Gronert, Robert Kuhn, Dieter Rams and Rudolf Schönwandt. 83 pages, black-and-white illustrations.", "cover": "covers/ed03.jpg", "gallery": ["gallery/ed03-1.jpg", "gallery/ed03-2.jpg", "gallery/ed03-3.jpg"], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "83", "Format": "30 × 21.5 cm", "Binding": "Board cover", "ISBN": "3-88375-090-5"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883750905"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883750905"]]}, "ed04": {"id": "ed04", "series": "FSB Edition", "label": "Vol. 4 · 1989", "title": "Zugänge – Ausgänge · Der Baum, Das Haus, Der Himmel", "authors": "Peter Maiwald; texts by Jürgen W. Braun, Marcel Reich-Ranicki", "desc": "A volume of poetry: Peter Maiwald’s poems in three cycles (“The Tree”, “The House”, “The Sky”) with texts by Marcel Reich-Ranicki and Jürgen W. Braun. Made as a leporello in a black cover with a door-handle drawing, in a white slipcase; edition of 1,354 copies.", "cover": "covers/ed04.jpg", "gallery": [], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Binding": "Leporello in black folding cover, white slipcase", "Edition": "1,354 copies", "Credits": "Design: Sepp Landsbek", "ISBN": "3-88375-107-3"}, "contents": ["Der Baum", "Das Haus", "Der Himmel"], "notes": [], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883751073"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883751073"]]}, "ed05": {"id": "ed05", "series": "FSB Edition", "label": "Vol. 5 · 1990", "title": "Zugänge – Ausgänge · Fotos von Timm Rautert", "authors": "Timm Rautert; texts by Otl Aicher, Jürgen Becker, Wolfgang Pehnt", "desc": "A photobook about doors, entrances and exits, with black-and-white pictures by Timm Rautert. Texts by Otl Aicher, Jürgen Becker and Wolfgang Pehnt; chapters “Inside and Outside”, “Open or Closed?”, “Word Pictures”, “Pictures to Think With”. 95 pages.", "cover": "covers/ed05.jpg", "gallery": ["gallery/ed05-1.jpg", "gallery/ed05-2.jpg"], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "95", "Format": "30 × 21.5 cm", "Binding": "Hardcover", "Credits": "Design: Sepp Landsbek", "ISBN": "3-88375-127-8"}, "contents": ["Drinnen und draußen", "Offen oder zu?", "Wortbilder", "Bilder zum Denken"], "notes": [], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883751278"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883751278"]]}, "ed06": {"id": "ed06", "series": "FSB Edition", "label": "Vol. 6 · 1991", "title": "Türdrücker der Moderne · Eine Designgeschichte", "authors": "Siegfried Gronert", "desc": "A design history of the door handle in the modern era — from Art Nouveau and the Bauhaus to “Das Neue Frankfurt”. Written by Siegfried Gronert from an idea by Otl Aicher and Jürgen W. Braun. 96 pages, many black-and-white documentary illustrations.", "cover": "covers/ed06.jpg", "gallery": ["gallery/ed06-1.jpg", "gallery/ed06-2.jpg", "gallery/ed06-3.jpg", "gallery/ed06-4.jpg"], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "96", "Format": "30 × 21.5 cm", "Binding": "Hardcover", "Credits": "Idea: Otl Aicher, Jürgen W. Braun", "ISBN": "3-88375-136-7"}, "contents": ["Griffe zum Gesamtkunstwerk", "Symbol der Moderne", "Typen für das Neue Frankfurt", "Weimarer Wehen"], "notes": [], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883751367"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883751367"]]}, "ed07": {"id": "ed07", "series": "FSB Edition", "label": "Vol. 7 · 1992", "title": "Annentag in Brakel · Ein deutsches Volksfest", "authors": "Bernd Müllender; photos by Rudi Meisel, Timm Rautert, Michael Wolf", "desc": "A photo reportage on St. Anne’s Day, the folk festival of Brakel, FSB’s home town. Photographs by Rudi Meisel, Timm Rautert and Michael Wolf, reportage by Bernd Müllender, texts by Eugen Drewermann, Herbert Engemann and Peter Maiwald. 103 pages.", "cover": "covers/ed07.jpg", "gallery": ["gallery/ed07-1.jpg", "gallery/ed07-2.jpg"], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "103", "Format": "21 × 30 cm", "Binding": "Hardcover", "Credits": "Texts: Eugen Drewermann, Herbert Engemann, Peter Maiwald · Design: Sepp Landsbek", "ISBN": "3-88375-157-X"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=388375157X"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=388375157X"]]}, "ed08": {"id": "ed08", "series": "FSB Edition", "label": "Vol. 8 · 1993", "title": "Übergriff", "authors": "Students of HfG Karlsruhe, led by Gunter Rambow; texts by Peter Sloterdijk, Heinrich Klotz, Jürgen W. Braun", "desc": "A book project by students of the Karlsruhe University of Arts and Design under Gunter Rambow, with commentary by Peter Sloterdijk, Heinrich Klotz and Jürgen W. Braun. Photographs of door handles are layered over other images and texts printed on tipped-in translucent sheets. About 145 pages, transparent dust jacket.", "cover": "covers/ed08.jpg", "gallery": ["gallery/ed08-1.jpg", "gallery/ed08-2.jpg", "gallery/ed08-3.jpg", "gallery/ed08-4.jpg"], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "approx. 145", "Binding": "Softcover, printed transparent dust jacket", "ISBN": "3-88375-179-0"}, "contents": [], "notes": ["Photographs printed on tipped-in translucent sheets."], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883751790"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883751790"]]}, "ed09": {"id": "ed09", "series": "FSB Edition", "label": "Vol. 9 · 1994", "title": "Das Türklinken-Chaos · The Doorhandle Disaster · Le chaos de la poignée de porte", "authors": "Klaus Imbeck", "desc": "An illustrated story by graphic artist and computer enthusiast Klaus Imbeck, whom FSB sent into the “virtual world of design” to find out what a sensible door handle looks like in cyberspace — and whether its inhabitants know Otl Aicher’s “Four Commandments of Gripping”. In German, English and French; 104 pages, hardcover; one of the “Most Beautiful German Books of 1994”.", "cover": "covers/ed09.jpg", "gallery": ["gallery/ed09-1.jpg", "gallery/ed09-2.jpg", "gallery/ed09-3.jpg", "gallery/ed09-4.jpg"], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "104", "Binding": "Hardcover", "Languages": "German, English, French", "ISBN": "3-88375-196-0"}, "contents": [], "notes": ["Awarded “Die schönsten deutschen Bücher 1994”."], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883751960"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883751960"]]}, "ed10": {"id": "ed10", "series": "FSB Edition", "label": "Vol. 10 · 1995", "title": "Visuelle Kommunikation · Bausteine, Realisationen", "authors": "Otl Aicher, Sepp Landsbek, Jürgen W. Braun", "desc": "On FSB’s visual communication — its building blocks and their realisations — with texts by Otl Aicher, Sepp Landsbek and Jürgen W. Braun. Many practical examples and illustrations, mostly of FSB door handles; with a catalogue of works and a bibliography. 95 pages.", "cover": "covers/ed10.jpg", "gallery": ["gallery/ed10-1.jpg", "gallery/ed10-2.jpg", "gallery/ed10-3.jpg", "gallery/ed10-4.jpg", "gallery/ed10-5.jpg", "gallery/ed10-6.jpg"], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "95", "Format": "approx. 30 × 21 cm", "Binding": "Board cover", "ISBN": "3-88375-197-9"}, "contents": [], "notes": ["Includes a catalogue of works and a bibliography."], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883751979"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883751979"]]}, "ed11": {"id": "ed11", "series": "FSB Edition", "label": "Vol. 11 · 1995", "title": "Hand und Griff · Ausstellung Wien 1951 · Walter Zeischegg, Carl Auböck", "authors": "Andrea Scholtz", "desc": "Andrea Scholtz on the 1951 Vienna exhibition “Hand and Handle” and on the door-handle design pioneers Walter Zeischegg and Carl Auböck. Idea by Otl Aicher and Jürgen W. Braun, design by Sepp Landsbek. 107 pages, richly illustrated, hardcover.", "cover": "covers/ed11.jpg", "gallery": [], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "107", "Binding": "Hardcover", "Credits": "Idea: Otl Aicher, Jürgen W. Braun · Design: Sepp Landsbek", "ISBN": "3-88375-217-7"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883752177"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883752177"]]}, "ed12": {"id": "ed12", "series": "FSB Edition", "label": "Vol. 12 · 1996", "title": "Gesten", "authors": "Photography students of HGB Leipzig, led by Timm Rautert", "desc": "A photo project by photography students of the Leipzig Academy of Visual Arts under Timm Rautert, born from the publisher’s long-held wish for a reportage on “working hands”: the pictures are about gestures and hands. Texts include Katharina Behling and Vilém Flusser. 129 pages, hardcover with dust jacket.", "cover": "covers/ed12.jpg", "gallery": ["gallery/ed12-1.jpg", "gallery/ed12-2.jpg", "gallery/ed12-3.jpg", "gallery/ed12-4.jpg", "gallery/ed12-5.jpg"], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "129", "Binding": "Hardcover with dust jacket", "Credits": "Texts incl. Katharina Behling, Vilém Flusser", "ISBN": "3-88375-231-2"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883752312"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883752312"]]}, "ed13": {"id": "ed13", "series": "FSB Edition", "label": "Vol. 13 · 1997", "title": "Vom Mythos des Funktionalismus", "authors": "Bernhard E. Bürdek, Reinhard Kiehl, Florian P. Fischer, Jürgen W. Braun", "desc": "Essays on the “myth of functionalism” in design, with drawings by Reinfriede Bettrich and Hans Hollein. The chapters trace the history of everyday things: type and writing tools, chairs, the telephone, clocks, the bicycle, lamps, glasses, cutlery, shoes and cars. 95 pages.", "cover": "covers/ed13.jpg", "gallery": [], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "95", "Format": "30 × 21 cm", "Binding": "Board cover", "Credits": "Drawings: Reinfriede Bettrich, Hans Hollein", "ISBN": "3-88375-270-3"}, "contents": ["Type and writing tools", "Chairs", "Telegraph and telephone", "Clocks", "Bicycle", "Lamps", "Glasses", "Cutlery", "Shoes", "Cars", "MAN transFORMS"], "notes": [], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883752703"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883752703"]]}, "ed14": {"id": "ed14", "series": "FSB Edition", "label": "Vol. 14 · 1998", "title": "Das virtuelle Haus", "authors": "Eisenman, Herzog, Ito, Libeskind, Nouvel et al.", "desc": "Documentation of a workshop FSB organised with Peter Eisenman. Architects and philosophers — Jacques Herzog, Toyo Ito, Daniel Libeskind, Jean Nouvel, Rebecca Horn, John Rajchman and others — reflect on the “virtual house”. 166 pages in German, English and French, board cover with glassine jacket.", "cover": "covers/ed14.jpg", "gallery": [], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "166", "Format": "approx. 30 × 22 cm", "Binding": "Board cover with glassine jacket", "Languages": "German, English, French", "Credits": "Also: Kurt W. Forster, Akira Asada, Eric Alliez, Alejandro Zaera-Polo", "ISBN": "3-88375-308-4"}, "contents": ["Auf der Suche nach dem virtuellen Haus", "Das virtuelle Haus der Philosophen", "Das virtuelle Haus der Architekten", "Das virtuelle Haus aus Sicht der Jury"], "notes": [], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883753084"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883753084"]]}, "ed15": {"id": "ed15", "series": "FSB Edition", "label": "Vol. 15 · 1999", "title": "Links – Rechts · Ein Buch über Händigkeit", "authors": "Andrea Scholtz", "desc": "Andrea Scholtz on right- and left-handedness: where left-handers come from, why the share of right-handers is falling, “nine famous left-handers”, hand dominance and the “left-handed world of things”. 104 pages with black-and-white illustrations.", "cover": "covers/ed15.jpg", "gallery": ["gallery/ed15-1.jpg", "gallery/ed15-2.jpg"], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "104", "Binding": "Illustrated board cover", "ISBN": "3-88375-325-4"}, "contents": ["Where left-handers come from", "Why the share of right-handers is falling", "Nine famous left-handers", "Hand dominance", "The left-handed world of things"], "notes": [], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883753254"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883753254"]]}, "ed16": {"id": "ed16", "series": "FSB Edition", "label": "Vol. 16 · 2000", "title": "Le Corbusiers Hände · Les Mains de Le Corbusier", "authors": "André Wogenscky", "desc": "A memoir by the architect André Wogenscky, who worked with Le Corbusier for some thirty years — first as an assistant, later as a colleague and friend. Le Corbusier’s hands are the thread running through its short reflective chapters. Illustrated with Le Corbusier’s drawings of hands; in German and French, 103 pages, silver binding.", "cover": "covers/ed16.jpg", "gallery": [], "facts": {"Publisher": "Verlag der Buchhandlung Walther König, Cologne", "Pages": "103", "Format": "approx. 30 × 21 cm", "Binding": "Silver board cover", "Languages": "German, French", "ISBN": "3-88375-326-2"}, "contents": [], "notes": ["English edition: “Le Corbusier’s Hands”, MIT Press 2006."], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3883753262"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3883753262"]]}, "wa01": {"id": "wa01", "series": "Wege zur Architektur", "label": "Vol. 1 · 2004", "title": "Atmosphären", "authors": "Peter Zumthor", "desc": "Peter Zumthor’s lecture of 1 June 2003 in the Kunstscheune of Schloss Wendlinghausen at the “Wege durch das Land” festival, on what makes up the “atmosphere” of architecture — the things and surroundings around us. The first volume of the series, 73 pages. Shown here is the cover of the 2006 Birkhäuser reissue; no image of the FSB edition’s cover could be found.", "cover": "covers/wa01.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel / Literaturbüro Ostwestfalen-Lippe, Detmold", "Pages": "73", "Lecture": "1 June 2003, Schloss Wendlinghausen", "ISBN": "none (private printing)"}, "contents": [], "notes": ["Reissued by Birkhäuser, 2006."], "links": [["German National Library (DNB)", "https://d-nb.info/1207738298"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Atmosph%C3%A4ren&an=Peter+Zumthor"]]}, "wa02": {"id": "wa02", "series": "Wege zur Architektur", "label": "Vol. 2 · 2005", "title": "Architektur und Gedächtnis", "authors": "Mario Botta", "desc": "Mario Botta in conversation with Brigitte Labs-Ehlert, founder of the “Wege durch das Land” festival, on architecture and memory. A limited private printing by FSB; 109 pages in German, English and Italian.", "cover": "covers/wa02.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel / Literaturbüro Ostwestfalen-Lippe, Detmold", "Pages": "109", "Binding": "Black cloth", "Languages": "German, English, Italian", "ISBN": "none (private printing)"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://d-nb.info/1207738395"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Architektur+und+Ged%C3%A4chtnis&an=Mario+Botta"]]}, "wa03": {"id": "wa03", "series": "Wege zur Architektur", "label": "Vol. 3 · 2006", "title": "Rundbau in Hombroich", "authors": "Oliver Kruse", "desc": "A talk by sculptor Oliver Kruse (2 July 2005, Gut Böckel) on the round building at Hombroich. Kruse, a student of Erwin Heerich, works in a studio at the Raketenstation Hombroich. 80 pages, in German and English.", "cover": "covers/wa03.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel / Literaturbüro Ostwestfalen-Lippe, Detmold", "Pages": "80", "Binding": "Grey cloth", "Languages": "German, English", "Lecture": "2 July 2005, Gut Böckel", "ISBN": "none (private printing)"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://d-nb.info/1207738441"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Rundbau+in+Hombroich&an=Oliver+Kruse"]]}, "wa04": {"id": "wa04", "series": "Wege zur Architektur", "label": "Vol. 4 · 2007", "title": "Structure and Creativity · Struktur und Kreativität", "authors": "Robert Wilson", "desc": "Documents the lecture-performance director and artist Robert Wilson gave to some 350 architects; the layout separates what Wilson did from what he said. 65 pages plus 4 inserted cards, in German and English.", "cover": "covers/wa04.jpg", "gallery": ["gallery/wa04-1.jpg"], "facts": {"Publisher": "FSB Franz Schneider Brakel / Literaturbüro Ostwestfalen-Lippe, Detmold", "Pages": "65 + 4 inserted cards", "Binding": "Black cloth", "Languages": "German, English", "ISBN": "none (private printing)"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://d-nb.info/1207738573"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Structure+and+Creativity&an=Robert+Wilson"]]}, "wa05": {"id": "wa05", "series": "Wege zur Architektur", "label": "Vol. 5 · 2009", "title": "Megascale, Ordnung und Komplexität", "authors": "Moshe Safdie", "desc": "Moshe Safdie’s talk (27 July 2008, Schloss Hämelschenburg) on architecture at a very large scale, order and complexity. 136 pages with illustrations and plans, in German and English; published March 2009.", "cover": "covers/wa05.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel / Literaturbüro Ostwestfalen-Lippe, Detmold", "Pages": "136", "Languages": "German, English", "Lecture": "27 July 2008, Schloss Hämelschenburg", "Published": "March 2009", "ISBN": "none (private printing)"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://d-nb.info/1207738603"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Megascale%2C+Ordnung+und+Komplexit%C3%A4t&an=Moshe+Safdie"]]}, "wa06": {"id": "wa06", "series": "Wege zur Architektur", "label": "Vol. 6 · 2009", "title": "Spiel der Gegensätze · The Play of Opposites", "authors": "SANAA — Kazuyo Sejima, Ryue Nishizawa", "desc": "Ryue Nishizawa’s 2008 lecture on the interplay of inside and outside space and on crossing the boundaries between them. 112 pages, in German, English and Japanese.", "cover": "covers/wa06.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel / Literaturbüro Ostwestfalen-Lippe, Detmold", "Pages": "112", "Binding": "Dark grey cloth", "Languages": "German, English, Japanese", "Lecture": "2008", "ISBN": "none (private printing)"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://d-nb.info/1207738743"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Spiel+der+Gegens%C3%A4tze&an=SANAA"]]}, "wa07": {"id": "wa07", "series": "Wege zur Architektur", "label": "Vol. 7 · 2010", "title": "Bauen wie im Traum · Künstlerhäuser von Junker bis Domenig", "authors": "Bettina Rudhof, Christine Longère", "desc": "Published with the festival’s 2010 exhibition at the Junkerhaus museum in Lemgo — on houses artists built for themselves, from Karl Junker to Günther Domenig. 143 pages, in German and English.", "cover": "covers/wa07.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel / Literaturbüro Ostwestfalen-Lippe, Detmold", "Pages": "143", "Languages": "German, English", "Exhibition": "Junkerhaus, Lemgo, 1 April – 31 October 2010", "ISBN": "none (private printing)"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://d-nb.info/1207738816"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Bauen+wie+im+Traum&an=Bettina+Rudhof"]]}, "wa08": {"id": "wa08", "series": "Wege zur Architektur", "label": "Vol. 8 · 2013", "title": "Ein Haus braucht ein »Zentrum«", "authors": "Eduardo Souto de Moura", "desc": "Pritzker Prize laureate Eduardo Souto de Moura in conversation with Brigitte Labs-Ehlert, recorded in Porto on 13 August 2012. 136 pages, in German, Portuguese and English; second edition 2015.", "cover": "covers/wa08.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel / Literaturbüro Ostwestfalen-Lippe, Detmold", "Pages": "136", "Format": "24 × 17.5 cm", "Languages": "German, Portuguese, English", "Conversation": "13 August 2012, Porto", "ISBN": "none (private printing)"}, "contents": [], "notes": ["Second edition December 2015."], "links": [["German National Library (DNB)", "https://d-nb.info/1207738956"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Ein+Haus+braucht+ein+%C2%BBZentrum%C2%AB&an=Eduardo+Souto+de+Moura"]]}, "wa09": {"id": "wa09", "series": "Wege zur Architektur", "label": "Vol. 9 · 2014", "title": "Vom Entwurf zum Bauwerk · De las trazas a la fábrica", "authors": "Rafael Moneo", "desc": "Rafael Moneo on the architect’s path from design to finished building. 144 pages, in Spanish, German and English; a limited private printing by FSB.", "cover": "covers/wa09.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel / Literaturbüro Ostwestfalen-Lippe, Detmold", "Pages": "144", "Languages": "Spanish, German, English", "Published": "November 2014", "ISBN": "none (private printing)"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://d-nb.info/1207739065"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Vom+Entwurf+zum+Bauwerk&an=Rafael+Moneo"]]}, "wa10": {"id": "wa10", "series": "Wege zur Architektur", "label": "Vol. 10 · 2015", "title": "Das Haus ein Instrument", "authors": "Sami Rintala, Dagur Eggertsson", "desc": "The architects of Rintala Eggertsson in conversation with Brigitte Labs-Ehlert (Oslo, 17 August 2015) on the house as an “instrument”. 160 pages, in German, Norwegian and English.", "cover": "covers/wa10.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel / Wege durch das Land gGmbH, Detmold", "Pages": "160", "Languages": "German, Norwegian, English", "Conversation": "17 August 2015, Oslo", "ISBN": "none (private printing)"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://d-nb.info/1207739146"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Das+Haus+ein+Instrument&an=Sami+Rintala"]]}, "wa11": {"id": "wa11", "series": "Wege zur Architektur", "label": "Vol. 11 · 2016", "title": "Geographien · Geographies", "authors": "David Adjaye", "desc": "David Adjaye’s contribution to the “Wege durch das Land” festival, edited by Peter Allison. 128 pages with illustrations and a map, in German and English.", "cover": "covers/wa11.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel", "Pages": "128", "Languages": "German, English", "Editor": "Peter Allison", "Published": "November 2016", "ISBN": "none (private printing)"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://d-nb.info/1207739200"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Geographien&an=David+Adjaye"]]}, "wa12": {"id": "wa12", "series": "Wege zur Architektur", "label": "Vol. 12 · 2017", "title": "Wissen bauen, Gemeinschaft bauen", "authors": "Anupama Kundoo", "desc": "Indian architect Anupama Kundoo’s talk “Building Knowledge, Building Community”. 157 pages, in German, English and Bengali.", "cover": "covers/wa12.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel", "Pages": "157", "Languages": "German, English, Bengali", "Published": "July 2017", "ISBN": "none (private printing)"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://d-nb.info/1207739464"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Wissen+bauen%2C+Gemeinschaft+bauen&an=Anupama+Kundoo"]]}, "wa13": {"id": "wa13", "series": "Wege zur Architektur", "label": "Vol. 13 · 2018", "title": "Die Architektur der Anderen", "authors": "Tatiana Bilbao", "desc": "The final volume: Mexican architect Tatiana Bilbao’s lecture (21 July 2017, MARTa Herford) on infrastructure in Jalisco, a botanical garden in north-western Mexico and social housing. Also a portrait, an interview and an overview of twelve projects; 167 pages, in German, Spanish and English.", "cover": "covers/wa13.jpg", "gallery": [], "facts": {"Publisher": "FSB Franz Schneider Brakel", "Pages": "167", "Binding": "Crimson cloth", "Languages": "German, Spanish, English", "Lecture": "21 July 2017, MARTa Herford", "Published": "November 2018", "ISBN": "none (private printing)"}, "contents": [], "notes": ["Final volume of the series."], "links": [["German National Library (DNB)", "https://d-nb.info/1207739529"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=Die+Architektur+der+Anderen&an=Tatiana+Bilbao"]]}, "ex01": {"id": "ex01", "series": "Other publications", "label": "No. 1 · 2005", "title": "Die Sprache der Hände", "authors": "Jürgen W. Braun (ed.)", "desc": "A “book for reading and browsing” with the best material from the sixteen volumes of the FSB Edition, selected and annotated by Jürgen W. Braun. Published by Hermann Schmidt, Mainz.", "cover": "covers/ex01.jpg", "gallery": ["gallery/ex01-1.jpg", "gallery/ex01-2.jpg", "gallery/ex01-3.jpg"], "facts": {"Publisher": "Verlag Hermann Schmidt, Mainz", "Editor": "Jürgen W. Braun", "ISBN": "3-87439-695-9"}, "contents": [], "notes": [], "links": [["German National Library (DNB)", "https://portal.dnb.de/opac.htm?method=simpleSearch&query=3874396959"], ["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?isbn=3874396959"]]}}</script>
+
+<dialog id="book" aria-labelledby="dlg-title">
+  <button class="dlg-close" aria-label="Close">×</button>
+  <div class="dlg">
+    <div class="dlg-media"><div class="dlg-main"><img alt=""></div><div class="thumbs"></div></div>
+    <div class="dlg-text">
+      <div class="band"></div>
+      <h2 id="dlg-title"></h2>
+      <div class="authors"></div>
+      <p class="desc"></p>
+      <div class="sect-facts"><h4>Details</h4><dl class="facts"></dl></div>
+      <div class="sect-contents"><h4>Contents</h4><ul class="contents"></ul></div>
+      <div class="sect-notes"><h4>Notes</h4><ul class="notes"></ul></div>
+      <div class="sect-links"><h4>Links</h4><div class="links"></div></div>
+      <div class="dlg-nav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+  const BOOKS = JSON.parse(document.getElementById('books-data').textContent);
+  const order = [...document.querySelectorAll('a.book')].map(a => a.dataset.id);
+  const dlg = document.getElementById('book');
+  const $ = s => dlg.querySelector(s);
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+  let current = null;
+
+  function show(img, title) {
+    const main = $('.dlg-main img'); main.src = img; main.alt = title;
+    $('.thumbs').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.src === img));
+  }
+  function render(id) {
+    const b = BOOKS[id]; if (!b) return false;
+    current = id;
+    $('.band').textContent = b.series + ' · ' + b.label;
+    $('#dlg-title').textContent = b.title;
+    $('.authors').textContent = b.authors;
+    $('.desc').textContent = b.desc;
+    const imgs = [b.cover, ...b.gallery].filter(Boolean);
+    const thumbs = $('.thumbs'); thumbs.replaceChildren();
+    if (imgs.length > 1) imgs.forEach((src, i) => {
+      const btn = el('button', {type: 'button', title: i ? 'Photo ' + i : 'Cover'}, el('img', {src, alt: '', loading: 'lazy'}));
+      btn.dataset.src = src; btn.onclick = () => show(src, b.title); thumbs.append(btn);
+    });
+    show(imgs[0] || '', b.title);
+    const facts = $('.facts'); facts.replaceChildren();
+    Object.entries(b.facts).forEach(([k, v]) => facts.append(el('dt', {textContent: k}), el('dd', {textContent: v})));
+    $('.sect-facts').hidden = !Object.keys(b.facts).length;
+    for (const key of ['contents', 'notes']) {
+      $('.' + key).replaceChildren(...b[key].map(t => el('li', {textContent: t})));
+      $('.sect-' + key).hidden = !b[key].length;
+    }
+    $('.links').replaceChildren(...b.links.map(([t, href]) => el('a', {href, textContent: t + ' ↗', target: '_blank', rel: 'noopener'})));
+    const i = order.indexOf(id);
+    $('.prev').disabled = i <= 0; $('.next').disabled = i >= order.length - 1;
+    $('.dlg-text').scrollTop = 0; $('.dlg-media').scrollTop = 0;
+    return true;
+  }
+  function open(id, push) {
+    if (!render(id)) return;
+    if (!dlg.open) dlg.showModal();
+    if (push) history.pushState(null, '', '#' + id); else history.replaceState(null, '', '#' + id);
+  }
+  function close() { if (dlg.open) dlg.close(); }
+  dlg.addEventListener('close', () => { if (BOOKS[location.hash.slice(1)]) history.pushState(null, '', location.pathname + location.search); });
+  document.querySelectorAll('a.book').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); open(a.dataset.id, true); }));
+  $('.dlg-close').onclick = close;
+  dlg.addEventListener('click', ev => { if (ev.target === dlg) close(); });
+  const step = d => { const i = order.indexOf(current) + d; if (order[i]) open(order[i], false); };
+  $('.prev').onclick = () => step(-1); $('.next').onclick = () => step(1);
+  dlg.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowLeft') step(-1);
+    if (ev.key === 'ArrowRight') step(1);
+  });
+  const fromHash = () => { const id = location.hash.slice(1); if (BOOKS[id]) open(id, false); else close(); };
+  window.addEventListener('popstate', fromHash);
+  fromHash();
+})();
+</script>
+
+</body>
+</html>
