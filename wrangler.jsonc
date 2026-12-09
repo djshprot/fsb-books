@@ -1,0 +1,7 @@
+// FSB Books — static site on Cloudflare Workers (static assets), served at fsb-books.pavelpaulau.com
+{
+  "name": "fsb-books",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." },
+  "routes": [{ "pattern": "fsb-books.pavelpaulau.com", "custom_domain": true }]
+}

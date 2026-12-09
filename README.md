@@ -4,8 +4,8 @@ A catalogue of the books published by FSB Franz Schneider Brakel: the FSB Editio
 
 Live: https://fsb-books.pavelpaulau.com
 
-`index.html` is generated. Edit the data in `build/` and run:
+`index.html` is generated from the data in `build/`. Rebuild and publish (Cloudflare Worker with static assets, see `wrangler.jsonc`):
 
 ```bash
-python3 build/build.py .
+./deploy.sh
 ```
