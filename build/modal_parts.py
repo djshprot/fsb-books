@@ -70,7 +70,7 @@ MODAL_JS = r"""
         <div class="sect-notes"><h4>Notes</h4><ul class="notes"></ul></div>
       </div>
       <div class="dlg-bottom">
-        <div class="sect-facts"><h4>Details</h4><dl class="facts"></dl></div>
+        <div class="sect-facts"><dl class="facts"></dl></div>
       </div>
       <div class="dlg-nav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
     </div>
