@@ -93,7 +93,7 @@ page = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FSB Books · Franz Schneider Brakel</title>
 <style>
-  :root {{ --hover:#1b3a8c; --ink:#1d1d1b; --mute:#77736d; --line:#d9d6d0; --bg:#f4f2ee; --card:#fff; }}
+  :root {{ --hover:#1a56db; --ink:#1d1d1b; --mute:#77736d; --line:#d9d6d0; --bg:#f4f2ee; --card:#fff; }}
   * {{ box-sizing:border-box; }}
   body {{ margin:0; background:var(--bg); color:var(--ink);
          font:16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }}

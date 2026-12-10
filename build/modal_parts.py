@@ -13,7 +13,7 @@ MODAL_CSS = r"""
   .dlg { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); height:100%; }
   .dlg-media { background:#e8e5df; padding:32px; display:flex; flex-direction:column; gap:16px; overflow:hidden; min-height:0; }
   .dlg-main { display:flex; align-items:center; justify-content:center; min-height:0; flex:1; }
-  .dlg-main { position:relative; }
+  .dlg-main { position:relative; justify-content:flex-start; }
   .dlg-main img { max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 10px 30px rgba(0,0,0,.2); }
   .dlg-main img.is-cover { height:100%; width:auto; }
   .thumbs { display:flex; gap:8px; flex-wrap:nowrap; overflow:hidden; height:76px; flex:none; }
@@ -33,9 +33,9 @@ MODAL_CSS = r"""
   .dlg-text h4 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:0 0 5px; font-weight:600; }
   .dlg-top { flex:1; min-height:0; overflow:hidden; }
   .dlg-top > div { margin-top:24px; }
-  .dlg-top > .dlg-head { margin-top:0; }
+  .dlg-top > .dlg-head { margin-top:0; min-height:190px; }
   .dlg-bottom { margin-top:auto; padding:16px 0 8px; display:flex; flex-direction:column; gap:14px; }
-  .dlg-bottom .sect-facts { background:#fff; padding:16px 20px 18px; }
+  .dlg-bottom .sect-facts { background:#fff; padding:16px 20px 18px; min-height:218px; box-sizing:border-box; }
   .dlg-bottom .facts { grid-template-columns:112px minmax(0,1fr); }
   .facts dd.links { display:flex; flex-wrap:wrap; gap:4px 18px; }
   .facts { display:grid; grid-template-columns:max-content 1fr; gap:4px 20px; margin:0; font-size:13px; }
