@@ -9,7 +9,7 @@ MODAL_CSS = r"""
   dialog#book { border:none; padding:0; width:min(1240px, 94vw); height:min(780px, 92vh); max-height:none; overflow:hidden; background:var(--bg); color:var(--ink);
                 box-shadow:0 30px 80px rgba(0,0,0,.35); }
   dialog#book::backdrop { background:rgba(29,29,27,.55); }
-  .dlg { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); height:100%; }
+  .dlg { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); height:100%; }
   .dlg-media { background:#e8e5df; padding:32px; display:flex; flex-direction:column; gap:16px; overflow:hidden; min-height:0; }
   .dlg-main { display:flex; align-items:center; justify-content:center; min-height:0; flex:1; }
   .dlg-main img { max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 10px 30px rgba(0,0,0,.2); }
@@ -18,13 +18,19 @@ MODAL_CSS = r"""
   .thumbs button img { width:100%; height:100%; object-fit:cover; display:block; }
   .thumbs button[aria-current="true"] { border-color:var(--ink); }
   .dlg-text { padding:36px 44px 28px; overflow:auto; display:flex; flex-direction:column; }
-  .dlg-text .band { margin-bottom:6px; }
-  .dlg-text h2 { font-size:28px; line-height:1.15; margin:0 0 10px; font-weight:400; }
+  .dlg-text .band { display:flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); }
+  .dlg-text .band .vol { background:var(--ink); color:var(--bg); padding:4px 9px 3px; font-weight:700; letter-spacing:.08em; }
+  .dlg-text .band .ser { font-weight:600; color:var(--ink); }
+  .dlg-text h2 { font-size:28px; line-height:1.15; margin:6px 0 0; font-weight:400; }
   .dlg-text h2 .t1 { display:block; font-weight:700; }
   .dlg-text h2 .t2 { display:block; }
-  .dlg-text .authors { font-size:16px; margin-bottom:20px; }
-  .dlg-text p.desc { font-size:16px; line-height:1.55; margin:0 0 8px; }
-  .dlg-text h4 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:18px 0 8px; font-weight:600; }
+  .dlg-text .authors { font-size:16px; color:var(--mute); margin-top:18px; }
+  .dlg-text p.desc { font-size:16px; line-height:1.55; margin:0; }
+  .dlg-text h4 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:0 0 10px; font-weight:600; }
+  .dlg-top { flex:1; min-height:0; overflow:hidden; }
+  .dlg-top > div { margin-top:24px; }
+  .dlg-bottom { display:grid; grid-template-columns:minmax(0,1fr) max-content; gap:0 36px; height:212px; padding-top:22px; border-top:1px solid var(--line); }
+  .dlg-bottom .links { flex-direction:column; flex-wrap:nowrap; }
   .facts { display:grid; grid-template-columns:max-content 1fr; gap:4px 20px; margin:0; font-size:13px; }
   .facts dt { color:var(--mute); }
   .facts dd { margin:0; }
@@ -35,7 +41,7 @@ MODAL_CSS = r"""
   .links a { color:var(--ink); }
   .dlg-close { position:absolute; top:14px; right:16px; width:40px; height:40px; border:none; background:transparent;
                font-size:28px; line-height:1; cursor:pointer; color:var(--ink); }
-  .dlg-nav { display:flex; justify-content:space-between; margin-top:auto; padding-top:14px; border-top:1px solid var(--line); font-size:14px; }
+  .dlg-nav { display:flex; justify-content:space-between; padding-top:14px; border-top:1px solid var(--line); font-size:14px; }
   .dlg-nav button { background:none; border:none; cursor:pointer; font:inherit; color:var(--ink); padding:4px 0; }
   .dlg-nav button:disabled { visibility:hidden; }
   @media (max-width:860px) { .dlg { grid-template-columns:1fr; max-height:none; } dialog#book { overflow:auto; }
@@ -48,14 +54,18 @@ MODAL_JS = r"""
   <div class="dlg">
     <div class="dlg-media"><div class="dlg-main"><img alt=""></div><div class="thumbs"></div></div>
     <div class="dlg-text">
-      <div class="band"></div>
-      <h2 id="dlg-title"></h2>
-      <div class="authors"></div>
-      <p class="desc"></p>
-      <div class="sect-facts"><h4>Details</h4><dl class="facts"></dl></div>
-      <div class="sect-contents"><h4>Contents</h4><ul class="contents"></ul></div>
-      <div class="sect-notes"><h4>Notes</h4><ul class="notes"></ul></div>
-      <div class="sect-links"><h4>Links</h4><div class="links"></div></div>
+      <div class="dlg-top">
+        <div class="band"></div>
+        <div class="authors"></div>
+        <h2 id="dlg-title"></h2>
+        <div class="sect-desc"><h4>About the book</h4><p class="desc"></p></div>
+        <div class="sect-contents"><h4>Contents</h4><ul class="contents"></ul></div>
+        <div class="sect-notes"><h4>Notes</h4><ul class="notes"></ul></div>
+      </div>
+      <div class="dlg-bottom">
+        <div class="sect-facts"><h4>Details</h4><dl class="facts"></dl></div>
+        <div class="sect-links"><h4>Links</h4><div class="links"></div></div>
+      </div>
       <div class="dlg-nav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
     </div>
   </div>
@@ -80,7 +90,7 @@ MODAL_JS = r"""
   function render(id) {
     const b = BOOKS[id]; if (!b) return false;
     current = id;
-    $('.band').textContent = b.series + ' · ' + b.label;
+    $('.band').replaceChildren(el('span', {className: 'vol', textContent: b.label.split(' · ')[0]}), el('span', {className: 'ser', textContent: b.series}), el('span', {textContent: b.label.split(' · ').slice(1).join(' · ')}));
     const parts = b.title.split(' · ');
     $('#dlg-title').replaceChildren(el('span', {className: 't1', textContent: parts[0]}), ...parts.slice(1).map(p => el('span', {className: 't2', textContent: p})));
     $('.authors').textContent = b.authors;

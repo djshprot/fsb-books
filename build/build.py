@@ -31,13 +31,13 @@ def links_for(bid, b, det):
     out = []
     isbn = (b.get("isbn") or "").replace("-", "")
     if det.get("dnb"):
-        out.append(["German National Library (DNB)", f"https://d-nb.info/{det['dnb']}"])
+        out.append(["DNB catalogue", f"https://d-nb.info/{det['dnb']}"])
     elif isbn:
-        out.append(["German National Library (DNB)", f"https://portal.dnb.de/opac.htm?method=simpleSearch&query={isbn}"])
+        out.append(["DNB catalogue", f"https://portal.dnb.de/opac.htm?method=simpleSearch&query={isbn}"])
     if isbn:
-        out.append(["Find a copy on ZVAB", f"https://www.zvab.com/servlet/SearchResults?isbn={isbn}"])
+        out.append(["Buy on ZVAB", f"https://www.zvab.com/servlet/SearchResults?isbn={isbn}"])
     else:
-        out.append(["Find a copy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=" + quote_plus(b["title"].split(" · ")[0]) + "&an=" + quote_plus(b["authors"].split(",")[0].split("—")[0].strip())])
+        out.append(["Buy on ZVAB", "https://www.zvab.com/servlet/SearchResults?tn=" + quote_plus(b["title"].split(" · ")[0]) + "&an=" + quote_plus(b["authors"].split(",")[0].split("—")[0].strip())])
     if det.get("booksdesign"):
         out.append(["books.design", det["booksdesign"]])
     return out
