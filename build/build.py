@@ -153,7 +153,7 @@ page = f'''<!DOCTYPE html>
   <div class="top">
     <p>Between 1987 and 2018 FSB, the door-handle maker from Brakel in Westphalia, published two series of books. It began in 1986, when Otl Aicher, asked to design a new catalogue, told managing director Jürgen W. Braun to first work out what the company stood for. The answer became “Greifen und Griffe” and the sixteen volumes of the FSB Edition. From 2004 the series Wege zur Architektur carried on with one architecture lecture a year.</p>
   </div>
-  {section("edition", "FSB Edition", "1987–2000. Sixteen volumes on the hand, gripping and the door handle, and on design more widely. Published by Verlag der Buchhandlung Walther König, Cologne; designed by Sepp Landsbek in Otl Aicher’s system.", ed, "ed", "Vol.")}
+  {section("edition", "FSB Edition", "1987–2000. Sixteen volumes on the hand, gripping and the door handle, and on design more widely. Published by Verlag der Buchhandlung Walther König, Cologne, and designed by Sepp Landsbek in Otl Aicher’s system.", ed, "ed", "Vol.")}
   {section("wege", "Wege zur Architektur", "2004–2018. Each year an architect gave the “Speech on Architecture” at the Wege durch das Land festival in East Westphalia-Lippe, and FSB printed it as a book. Private printings without ISBN.", wege, "wa", "Vol.") if wege else ""}
   {section("extra", "Other publications", "Books outside the two series.", extra, "ex", "No.") if extra else ""}
   <footer>
