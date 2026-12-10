@@ -17,8 +17,7 @@ MODAL_CSS = r"""
   .dlg-main img { max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 10px 30px rgba(0,0,0,.2); }
   .dlg-main img { flex:none; }
   .thumbs { display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; flex:none; }
-  .dlg-media { position:relative; }
-  .tstrip { position:absolute; left:32px; right:32px; bottom:32px; }
+  .tstrip { position:relative; flex:none; }
   .tstrip:has(.thumbs:empty) { display:none; }
   .thumbs { scrollbar-width:none; }
   .thumbs::-webkit-scrollbar { display:none; }
@@ -122,7 +121,8 @@ MODAL_JS = r"""
   function fitMain() {
     const main = $('.dlg-main img'), box = $('.dlg-main');
     if (!main.naturalWidth || !box.clientHeight) return;
-    const h = box.clientHeight - 2 * (72 + 16);
+    const strip = $('.tstrip'), hasStrip = getComputedStyle(strip).display !== 'none';
+    const h = box.clientHeight - (hasStrip ? 0 : 72 + 16);
     const k = Math.min(box.clientWidth / main.naturalWidth, h / main.naturalHeight);
     main.style.width = Math.floor(main.naturalWidth * k) + 'px';
     main.style.height = Math.floor(main.naturalHeight * k) + 'px';
