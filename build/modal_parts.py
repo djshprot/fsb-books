@@ -43,7 +43,7 @@ MODAL_CSS = r"""
 """
 
 MODAL_JS = r"""
-<dialog id="book" aria-labelledby="dlg-title">
+<dialog id="book" aria-labelledby="dlg-title" tabindex="-1">
   <button class="dlg-close" aria-label="Close">×</button>
   <div class="dlg">
     <div class="dlg-media"><div class="dlg-main"><img alt=""></div><div class="thumbs"></div></div>
@@ -86,7 +86,7 @@ MODAL_JS = r"""
     $('.authors').textContent = b.authors;
     $('.desc').textContent = b.desc;
     const imgs = [b.cover, ...b.gallery].filter(Boolean);
-    const thumbs = $('.thumbs'); thumbs.replaceChildren();
+    const thumbs = $('.thumbs'); if (thumbs.contains(document.activeElement)) dlg.focus(); thumbs.replaceChildren();
     if (imgs.length > 1) imgs.forEach((src, i) => {
       const btn = el('button', {type: 'button', title: i ? 'Photo ' + i : 'Cover'}, el('img', {src, alt: '', loading: 'lazy'}));
       btn.dataset.src = src; btn.onclick = () => show(src, b.title); thumbs.append(btn);
@@ -117,7 +117,8 @@ MODAL_JS = r"""
   dlg.addEventListener('click', ev => { if (ev.target === dlg) close(); });
   const step = d => { const i = order.indexOf(current) + d; if (order[i]) open(order[i], false); };
   $('.prev').onclick = () => step(-1); $('.next').onclick = () => step(1);
-  dlg.addEventListener('keydown', ev => {
+  document.addEventListener('keydown', ev => {
+    if (!dlg.open || ev.altKey || ev.ctrlKey || ev.metaKey) return;
     if (ev.key === 'ArrowLeft') step(-1);
     if (ev.key === 'ArrowRight') step(1);
   });
