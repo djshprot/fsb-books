@@ -31,8 +31,8 @@ MODAL_CSS = r"""
   .dlg-top { flex:1; min-height:0; overflow:hidden; }
   .dlg-top > div { margin-top:24px; }
   .dlg-top > .band { margin-top:0; }
-  .dlg-bottom { height:250px; padding-bottom:18px; display:flex; flex-direction:column; gap:14px; }
-  .dlg-bottom .sect-facts { background:#fff; padding:16px 20px 18px; flex:1; }
+  .dlg-bottom { margin-top:auto; padding:16px 0 18px; display:flex; flex-direction:column; gap:14px; }
+  .dlg-bottom .sect-facts { background:#fff; padding:16px 20px 18px; }
   .dlg-bottom .facts { grid-template-columns:max-content minmax(0,1fr); }
   .facts dd.links { display:flex; flex-wrap:wrap; gap:4px 18px; }
   .facts { display:grid; grid-template-columns:max-content 1fr; gap:4px 20px; margin:0; font-size:13px; }
