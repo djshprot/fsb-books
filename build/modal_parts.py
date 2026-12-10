@@ -35,7 +35,7 @@ MODAL_CSS = r"""
   .dlg-text .band .vol { color:var(--ink); font-weight:700; }
   .dlg-text .band .ser { font-weight:600; color:var(--ink); }
   .dlg-text .band span + span::before { content:'/'; margin-right:10px; color:var(--mute); font-weight:400; }
-  .dlg-text h2 { font-size:28px; line-height:1.15; margin:6px 0 0; font-weight:400; }
+  .dlg-text h2 { font-size:28px; line-height:1.25; margin:6px 0 0; font-weight:400; }
   .dlg-text h2 .t1 { display:block; font-weight:700; }
   .dlg-text h2 .t2 { display:block; }
   .dlg-text .authors { font-size:16px; color:var(--mute); margin-top:18px; }
