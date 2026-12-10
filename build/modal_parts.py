@@ -30,7 +30,7 @@ MODAL_CSS = r"""
   .dlg-text h4 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:0 0 5px; font-weight:600; }
   .dlg-top { flex:1; min-height:0; overflow:hidden; }
   .dlg-top > div { margin-top:24px; }
-  .dlg-top > .dlg-head { margin-top:0; min-height:167px; }
+  .dlg-top > .dlg-head { margin-top:0; }
   .dlg-bottom { margin-top:auto; padding:16px 0 8px; display:flex; flex-direction:column; gap:14px; }
   .dlg-bottom .sect-facts { background:#fff; padding:16px 20px 18px; }
   .dlg-bottom .facts { grid-template-columns:112px minmax(0,1fr); }
