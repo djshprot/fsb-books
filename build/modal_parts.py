@@ -51,8 +51,6 @@ MODAL_CSS = r"""
   dialog#book:focus { outline:none; }
   .dlg-close { position:absolute; top:14px; right:14px; width:40px; height:40px; padding:0; border:none; background:transparent; cursor:pointer; color:var(--ink); display:flex; align-items:center; justify-content:center; }
   .dlg-close svg { display:block; width:16px; height:16px; }
-  .dlg-close:focus { outline:none; }
-  .dlg-close:focus-visible { outline:2px solid var(--ink); outline-offset:-2px; }
   .dlg-nav { display:flex; justify-content:space-between; padding-top:12px; font-size:14px; }
   .dlg-nav button { background:none; border:none; cursor:pointer; font:inherit; font-weight:700; color:var(--ink); padding:4px 0; }
   .dlg-nav button:disabled { visibility:hidden; }
