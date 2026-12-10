@@ -22,8 +22,8 @@ MODAL_CSS = r"""
   .dlg-text h2 { font-size:28px; line-height:1.15; margin:0 0 10px; font-weight:400; }
   .dlg-text h2 .t1 { display:block; font-weight:700; }
   .dlg-text h2 .t2 { display:block; }
-  .dlg-text .authors { font-size:15px; margin-bottom:20px; }
-  .dlg-text p.desc { font-size:15px; line-height:1.55; margin:0 0 8px; }
+  .dlg-text .authors { font-size:16px; margin-bottom:20px; }
+  .dlg-text p.desc { font-size:16px; line-height:1.55; margin:0 0 8px; }
   .dlg-text h4 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:18px 0 8px; font-weight:600; }
   .facts { display:grid; grid-template-columns:max-content 1fr; gap:4px 20px; margin:0; font-size:13px; }
   .facts dt { color:var(--mute); }
