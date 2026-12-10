@@ -49,7 +49,7 @@ MODAL_CSS = r"""
   .links { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13px; }
   .links a { color:var(--ink); }
   dialog#book:focus { outline:none; }
-  .dlg-close { position:absolute; top:15px; right:32px; width:40px; height:40px; padding:0; border:none; background:transparent; cursor:pointer; color:var(--ink); display:flex; align-items:center; justify-content:center; }
+  .dlg-close { position:absolute; top:14px; right:14px; width:40px; height:40px; padding:0; border:none; background:transparent; cursor:pointer; color:var(--ink); display:flex; align-items:center; justify-content:center; }
   .dlg-close svg { display:block; width:16px; height:16px; }
   .dlg-close:focus { outline:none; }
   .dlg-close:focus-visible { outline:2px solid var(--ink); outline-offset:-2px; }
