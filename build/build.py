@@ -53,7 +53,7 @@ def card(prefix, b, label):
         gal.append(f"gallery/{bid}-{n}.jpg"); n += 1
     facts = dict(det.get("facts", {}))
     if "Credits" in facts:
-        facts["Credits"] = " · ".join(", ".join(n.replace(" ", "\u00a0") for n in seg.split(", ")) for seg in facts["Credits"].split(" · "))
+        facts["Credits"] = ", ".join(", ".join(n.replace(" ", "\u00a0") for n in seg.split(", ")) for seg in facts["Credits"].split(" · "))
     if b.get("isbn"):
         facts["ISBN"] = b["isbn"]
     elif prefix == "wa":
