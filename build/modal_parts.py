@@ -54,6 +54,8 @@ MODAL_CSS = r"""
   .dlg-nav { display:flex; justify-content:space-between; padding-top:12px; font-size:14px; }
   .dlg-nav button { background:none; border:none; cursor:pointer; font:inherit; font-weight:700; color:var(--ink); padding:4px 0; }
   .dlg-nav button:disabled { visibility:hidden; }
+  .dlg-nav button { display:inline-flex; align-items:center; gap:8px; }
+  .dlg-nav button svg { width:7px; height:12px; display:block; }
   @media (max-height:847px) { .dlg-top { flex:none; overflow:visible; } .dlg-bottom { height:auto; margin-top:24px; padding-bottom:16px; } .dlg-nav { margin-top:auto; } }
   @media (max-width:860px) { .dlg { grid-template-columns:1fr; max-height:none; } dialog#book { overflow:auto; }
     .dlg-main { min-height:260px; } .dlg-text { padding:28px 22px; } }
@@ -78,7 +80,7 @@ MODAL_JS = r"""
       <div class="dlg-bottom">
         <div class="sect-facts"><dl class="facts"></dl></div>
       </div>
-      <div class="dlg-nav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
+      <div class="dlg-nav"><button class="prev"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1L1 7l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Previous</button><button class="next">Next<svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
     </div>
   </div>
 </dialog>
