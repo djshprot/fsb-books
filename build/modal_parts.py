@@ -13,8 +13,10 @@ MODAL_CSS = r"""
   .dlg { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); height:100%; }
   .dlg-media { background:#e8e5df; padding:32px; display:flex; flex-direction:column; gap:16px; overflow:hidden; min-height:0; }
   .dlg-main { display:flex; align-items:center; justify-content:center; min-height:0; flex:1; }
+  .dlg-main { position:relative; }
   .dlg-main img { max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 10px 30px rgba(0,0,0,.2); }
-  .thumbs { display:flex; gap:8px; flex-wrap:wrap; }
+  .dlg-main img.is-cover { height:100%; width:auto; }
+  .thumbs { display:flex; gap:8px; flex-wrap:nowrap; overflow:hidden; height:76px; flex:none; }
   .thumbs button { border:2px solid transparent; padding:0; background:none; cursor:pointer; width:72px; height:72px; }
   .thumbs button img { width:100%; height:100%; object-fit:cover; display:block; }
   .thumbs button[aria-current="true"] { border-color:var(--ink); }
@@ -98,6 +100,7 @@ MODAL_JS = r"""
   let current = null;
 
   function show(img, title) {
+    $('.dlg-main img').classList.toggle('is-cover', img === (BOOKS[current] || {}).cover);
     const main = $('.dlg-main img'); main.src = img; main.alt = title;
     $('.thumbs').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.src === img));
   }
