@@ -24,7 +24,7 @@ LOGO = re.sub(r'width="[^"]*" height="[^"]*" ', 'class="logo" role="img" aria-la
 DETAILS = json.load(open(os.path.join(HERE, "details.json"), encoding="utf-8"))
 GALLERY = os.path.join(OUT, "gallery")
 BOOKS = {}
-SERIES = {"ed": "FSB Edition", "wa": "Wege zur Architektur", "ex": "Other publications"}
+SERIES = {"ed": "FSB Edition", "wa": "Wege zur Architektur", "ex": "FSB Edition"}
 
 def links_for(bid, b, det):
     from urllib.parse import quote_plus
@@ -56,14 +56,15 @@ def card(prefix, b, label):
         facts["ISBN"] = b["isbn"]
     elif prefix == "wa":
         facts["ISBN"] = "none (private printing)"
-    BOOKS[bid] = {"id": bid, "series": SERIES[prefix], "label": f"{label} {b['band']} · {b['year']}",
+    lbl = f"{label} · {b['year']}" if prefix == "ex" else f"{label} {b['band']} · {b['year']}"
+    BOOKS[bid] = {"id": bid, "series": SERIES[prefix], "label": lbl,
                   "title": b["title"], "authors": b["authors"], "desc": b["description_ru"],
                   "cover": src, "gallery": gal, "facts": facts, "contents": det.get("contents", []),
                   "notes": det.get("notes", []), "links": links_for(bid, b, det)}
     e = html.escape
     img = (f'<img src="{e(src)}" alt="Cover: {e(b["title"])}" loading="lazy">'
            if src else '<div class="nocover">cover not found</div>')
-    tip = e(f'{label} {b["band"]} · {b["year"]} — {b["title"]}')
+    tip = e(f'{lbl} — {b["title"]}')
     return f'''
     <a class="book" href="#{bid}" data-id="{bid}" title="{tip}" aria-label="{tip}">
       <div class="cover">{img}</div>
@@ -73,8 +74,8 @@ ed = sorted(load("ed1_8.json") + load("ed9_16.json"), key=lambda b: b["band"])
 wege = sorted(load("wege.json"), key=lambda b: b["band"])
 extra = load("extra.json")
 
-def section(sid, title, sub, books, prefix, label):
-    cards = "".join(card(prefix, b, label) for b in books)
+def section(sid, title, sub, books, prefix, label, more=()):
+    cards = "".join(card(prefix, b, label) for b in books) + "".join(card(p, b, l) for p, b, l in more)
     return f'''
   <section id="{sid}">
     <header class="sec">
@@ -143,9 +144,8 @@ page = f'''<!DOCTYPE html>
     <div class="head">
       {LOGO}
       <nav aria-label="Series">
-        <a href="#edition">FSB Edition<sup>{len(ed)}</sup></a>
+        <a href="#edition">FSB Edition<sup>{len(ed) + len(extra)}</sup></a>
         <a href="#wege">Wege zur Architektur<sup>{len(wege)}</sup></a>
-        {f'<a href="#extra">Other<sup>{len(extra)}</sup></a>' if extra else ''}
       </nav>
     </div>
 </header>
@@ -153,9 +153,8 @@ page = f'''<!DOCTYPE html>
   <div class="top">
     <p>Between 1987 and 2018 FSB, the door-handle maker from Brakel in Westphalia, published two series of books. It began in 1986, when Otl Aicher, asked to design a new catalogue, told managing director Jürgen W. Braun to first work out what the company stood for. The answer became “Greifen und Griffe” and the sixteen volumes of the FSB Edition. From 2004 the series Wege zur Architektur carried on with one architecture lecture a year.</p>
   </div>
-  {section("edition", "FSB Edition", "1987–2000. Sixteen volumes on the hand, gripping and the door handle, and on design more widely. Published by Verlag der Buchhandlung Walther König, Cologne, and designed by Sepp Landsbek in Otl Aicher’s system.", ed, "ed", "Vol.")}
+  {section("edition", "FSB Edition", "1987–2000. Sixteen volumes on the hand, gripping and the door handle, and on design more widely. Published by Verlag der Buchhandlung Walther König, Cologne, and designed by Sepp Landsbek in Otl Aicher’s system. An anthology of the series followed in 2006.", ed, "ed", "Vol.", [("ex", b, "Anthology") for b in extra])}
   {section("wege", "Wege zur Architektur", "2004–2018. Each year an architect gave the “Speech on Architecture” at the Wege durch das Land festival in East Westphalia-Lippe, and FSB printed it as a book. Private printings without ISBN.", wege, "wa", "Vol.") if wege else ""}
-  {section("extra", "Other publications", "Books outside the two series.", extra, "ex", "No.") if extra else ""}
   <footer>
     <div class="copy">© {COPYRIGHT}</div>
     <div class="src">Sources: <a href="https://de.wikipedia.org/wiki/FSB_(Hersteller)">de.wikipedia — FSB (Hersteller)</a>,
