@@ -146,8 +146,8 @@ MODAL_JS = r"""
   $('.prev').onclick = () => step(-1); $('.next').onclick = () => step(1);
   document.addEventListener('keydown', ev => {
     if (!dlg.open || ev.altKey || ev.ctrlKey || ev.metaKey) return;
-    if (ev.key === 'ArrowLeft') step(-1);
-    if (ev.key === 'ArrowRight') step(1);
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); step(-1); }
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); step(1); }
   });
   const fromHash = () => { const id = location.hash.slice(1); if (BOOKS[id]) open(id, false); else close(); };
   window.addEventListener('popstate', fromHash);

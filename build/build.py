@@ -95,6 +95,7 @@ page = f'''<!DOCTYPE html>
 <style>
   :root {{ --hover:#a87135; --ink:#1d1d1b; --mute:#77736d; --line:#d9d6d0; --bg:#f4f2ee; --card:#fff; }}
   * {{ box-sizing:border-box; }}
+  html, body {{ overflow-x:clip; }}
   body {{ margin:0; background:var(--bg); color:var(--ink);
          font:16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }}
   .wrap {{ max-width:1760px; margin:0 auto; padding:16px 28px 0; }}
