@@ -48,6 +48,8 @@ MODAL_CSS = r"""
   .dlg-text ul.contents li + li::before { content:' · '; color:var(--mute); }
   .links { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13px; }
   .links a { color:var(--ink); }
+  .links a, .dlg-close, .dlg-nav button { transition:color .15s; }
+  .links a:hover, .dlg-close:hover, .dlg-nav button:hover { color:var(--hover); }
   dialog#book:focus { outline:none; }
   .dlg-close { position:absolute; top:14px; right:14px; width:40px; height:40px; padding:0; border:none; background:transparent; cursor:pointer; color:var(--ink); display:flex; align-items:center; justify-content:center; }
   .dlg-close svg { display:block; width:16px; height:16px; }

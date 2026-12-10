@@ -93,7 +93,7 @@ page = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FSB Books · Franz Schneider Brakel</title>
 <style>
-  :root {{ --ink:#1d1d1b; --mute:#77736d; --line:#d9d6d0; --bg:#f4f2ee; --card:#fff; }}
+  :root {{ --hover:#1b3a8c; --ink:#1d1d1b; --mute:#77736d; --line:#d9d6d0; --bg:#f4f2ee; --card:#fff; }}
   * {{ box-sizing:border-box; }}
   body {{ margin:0; background:var(--bg); color:var(--ink);
          font:16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }}
@@ -107,7 +107,8 @@ page = f'''<!DOCTYPE html>
   .head .logo {{ margin:0; }}
   nav {{ display:flex; gap:36px; flex-wrap:wrap; font-size:16px; font-weight:600; }}
   nav a {{ color:var(--ink); text-decoration:none; padding:6px 0; border-bottom:2px solid transparent; transition:border-color .15s; }}
-  nav a:hover {{ border-bottom-color:var(--ink); }}
+  nav a {{ transition:color .15s, border-color .15s; }}
+  nav a:hover {{ color:var(--hover); border-bottom-color:var(--hover); }}
   nav a sup {{ font-size:11px; font-weight:400; color:var(--mute); margin-left:3px; }}
   section {{ scroll-margin-top:110px; }}
   section {{ margin-top:72px; }}
@@ -134,7 +135,8 @@ page = f'''<!DOCTYPE html>
   footer {{ margin-top:80px; height:80px; border-top:1px solid var(--line); color:var(--mute); font-size:13px;
            display:flex; align-items:center; justify-content:space-between; gap:24px; }}
   footer .src {{ text-align:right; }}
-  footer a {{ color:inherit; }}
+  footer a {{ color:inherit; transition:color .15s; }}
+  footer a:hover {{ color:var(--hover); }}
   @media (max-width:700px) {{ .top h1 {{ font-size:32px; }} }}
 {MODAL_CSS}
 </style>
