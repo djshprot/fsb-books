@@ -14,7 +14,7 @@ MODAL_CSS = r"""
   .dlg-media { background:#e8e5df; padding:32px; display:flex; flex-direction:column; gap:16px; overflow:hidden; min-height:0; }
   .dlg-main { display:flex; align-items:center; justify-content:center; min-height:0; flex:1; }
   .dlg-main { position:relative; }
-  .dlg-main img { max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 10px 30px rgba(0,0,0,.2); }
+  .dlg-main img { max-width:100%; max-height:100%; object-fit:contain; }
   .dlg-main img { flex:none; }
   .thumbs { display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; flex:none; }
   .tstrip { position:relative; flex:none; }
