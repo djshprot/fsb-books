@@ -55,7 +55,7 @@ MODAL_CSS = r"""
   .dlg-text ul.notes, .dlg-text ul.contents { font-size:16px; line-height:1.55; }
   .dlg-text ul.notes li + li { margin-top:6px; }
   .dlg-text ul.contents li { display:inline; }
-  .dlg-text ul.contents li + li::before { content:', '; }
+  .dlg-text ul.contents li + li::before { content:' '; }
   .links { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13px; }
   .links a { color:var(--ink); }
   .links a, .dlg-close, .dlg-nav button { transition:color .15s; }
@@ -152,7 +152,7 @@ MODAL_JS = r"""
     if (b.links.length) facts.append(el('dt', {textContent: 'Links'}), el('dd', {className: 'links'}, ...b.links.map(([t, href]) => el('a', {href, textContent: t + ' ↗', target: '_blank', rel: 'noopener'}))));
     $('.sect-facts').hidden = !Object.keys(b.facts).length && !b.links.length;
     for (const key of ['contents', 'notes']) {
-      $('.' + key).replaceChildren(...b[key].map(t => el('li', {textContent: t})));
+      $('.' + key).replaceChildren(...b[key].map(t => el('li', {textContent: key === 'contents' && !/[.?!]$/.test(t) ? t + '.' : t})));
       $('.sect-' + key).hidden = !b[key].length;
     }
     const i = order.indexOf(id);
