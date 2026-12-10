@@ -10,7 +10,7 @@ MODAL_CSS = r"""
   dialog#book { border:none; padding:0; width:min(1240px, 94vw); height:min(780px, 92vh); max-height:none; overflow:hidden; background:var(--bg); color:var(--ink);
                 box-shadow:0 30px 80px rgba(0,0,0,.35); }
   dialog#book::backdrop { background:rgba(29,29,27,.55); }
-  .dlg { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); height:100%; }
+  .dlg { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); height:100%; }
   .dlg-media { background:#e8e5df; padding:32px; display:flex; flex-direction:column; gap:16px; overflow:hidden; min-height:0; }
   .dlg-main { display:flex; align-items:center; justify-content:center; min-height:0; flex:1; }
   .dlg-main { position:relative; }
