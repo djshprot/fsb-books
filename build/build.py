@@ -60,7 +60,7 @@ def card(prefix, b, label):
         facts["ISBN"] = "none (private printing)"
     lbl = f"{label} · {b['year']}" if prefix == "ex" else f"{label} {b['band']} · {b['year']}"
     BOOKS[bid] = {"id": bid, "series": SERIES[prefix], "label": lbl,
-                  "title": b["title"], "authors": b["authors"], "desc": b["description_ru"],
+                  "title": b["title"], "authors": ", ".join(n.replace(" ", "\u00a0") for n in b["authors"].split(", ")), "desc": b["description_ru"],
                   "cover": src, "gallery": gal, "facts": facts, "contents": det.get("contents", []),
                   "notes": det.get("notes", []), "links": links_for(bid, b, det)}
     e = html.escape
