@@ -55,7 +55,7 @@ MODAL_CSS = r"""
   .dlg-text ul.notes, .dlg-text ul.contents { font-size:16px; line-height:1.55; }
   .dlg-text ul.notes li + li { margin-top:6px; }
   .dlg-text ul.contents li { display:inline; }
-  .dlg-text ul.contents li + li::before { content:' · '; color:var(--mute); }
+  .dlg-text ul.contents li + li::before { content:', '; }
   .links { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13px; }
   .links a { color:var(--ink); }
   .links a, .dlg-close, .dlg-nav button { transition:color .15s; }
