@@ -72,16 +72,16 @@
   .dlg-main img { max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 10px 30px rgba(0,0,0,.2); }
   .dlg-main img { flex:none; }
   .thumbs { display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; flex:none; }
-  .tstrip { display:flex; align-items:center; gap:4px; flex:none; }
+  .tstrip { position:relative; flex:none; }
   .tstrip:has(.thumbs:empty) { display:none; }
-  .thumbs { scrollbar-width:none; scroll-snap-type:x mandatory; }
+  .thumbs { scrollbar-width:none; }
   .thumbs::-webkit-scrollbar { display:none; }
-  .thumbs button { scroll-snap-align:start; }
-  .tscroll { flex:none; height:72px; width:24px; border:none; padding:0; background:none; cursor:pointer; color:var(--ink); display:flex; align-items:center; justify-content:center; transition:color .15s; }
+  .tscroll { position:absolute; top:0; height:72px; width:32px; border:none; padding:0; cursor:pointer; color:var(--ink); display:flex; align-items:center; justify-content:center; transition:color .15s, opacity .15s; }
   .tscroll svg { width:8px; height:14px; }
   .tscroll:hover { color:var(--hover); }
-  .tscroll:disabled { visibility:hidden; cursor:default; }
-  .tstrip.fits .tscroll { display:none; }
+  .tscroll.l { left:0; background:linear-gradient(90deg, #e8e5df 55%, rgba(232,229,223,0)); justify-content:flex-start; }
+  .tscroll.r { right:0; background:linear-gradient(270deg, #e8e5df 55%, rgba(232,229,223,0)); justify-content:flex-end; }
+  .tscroll[hidden] { display:none; }
   .thumbs button { border:2px solid transparent; padding:0; background:none; cursor:pointer; width:72px; height:72px; flex:none; box-sizing:border-box; }
   .thumbs button img { width:100%; height:100%; object-fit:cover; display:block; }
   .thumbs button[aria-current="true"] { border-color:var(--ink); }
@@ -295,24 +295,15 @@
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
   let current = null;
 
-  const TW = 80;
   function updTs() {
-    const strip = $('.tstrip'), t = $('.thumbs'), n = t.children.length;
-    if (!n || !strip.clientWidth) return;
-    const fits = n * TW - 8 <= strip.clientWidth;
-    strip.classList.toggle('fits', fits);
-    if (fits) { t.style.width = ''; return; }
-    const k = Math.max(1, Math.floor((strip.clientWidth - 2 * 28 + 8) / TW));
-    t.style.width = (k * TW - 8) + 'px';
-    const max = t.scrollWidth - t.clientWidth;
-    $('.tscroll.l').disabled = t.scrollLeft <= 1;
-    $('.tscroll.r').disabled = t.scrollLeft >= max - 1;
+    const t = $('.thumbs'), max = t.scrollWidth - t.clientWidth;
+    $('.tscroll.l').hidden = t.scrollLeft <= 1;
+    $('.tscroll.r').hidden = t.scrollLeft >= max - 1;
   }
-  const page = d => { const t = $('.thumbs'); t.scrollBy({left: d * (t.clientWidth + 8), behavior: 'smooth'}); };
   $('.thumbs').addEventListener('scroll', updTs);
   addEventListener('resize', updTs);
-  $('.tscroll.l').onclick = () => page(-1);
-  $('.tscroll.r').onclick = () => page(1);
+  $('.tscroll.l').onclick = () => $('.thumbs').scrollBy({left: -240, behavior: 'smooth'});
+  $('.tscroll.r').onclick = () => $('.thumbs').scrollBy({left: 240, behavior: 'smooth'});
   function fitMain() {
     const main = $('.dlg-main img'), box = $('.dlg-main');
     if (!main.naturalWidth || !box.clientHeight) return;
