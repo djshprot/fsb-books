@@ -30,11 +30,10 @@ MODAL_CSS = r"""
   .dlg-top { flex:1; min-height:0; overflow:hidden; }
   .dlg-top > div { margin-top:24px; }
   .dlg-top > .band { margin-top:0; }
-  .dlg-bottom { height:256px; display:flex; flex-direction:column; gap:14px; }
+  .dlg-bottom { height:250px; padding-bottom:18px; display:flex; flex-direction:column; gap:14px; }
   .dlg-bottom .sect-facts { background:#fff; padding:16px 20px 18px; flex:1; }
   .dlg-bottom .facts { grid-template-columns:76px minmax(0,1fr); }
-  .dlg-bottom .sect-links { display:flex; align-items:baseline; gap:20px; padding:0 20px; }
-  .dlg-bottom .sect-links h4 { margin:0; }
+  .facts dd.links { display:flex; flex-wrap:wrap; gap:4px 18px; }
   .facts { display:grid; grid-template-columns:max-content 1fr; gap:4px 20px; margin:0; font-size:13px; }
   .facts dt { color:var(--mute); }
   .facts dd { margin:0; }
@@ -69,7 +68,6 @@ MODAL_JS = r"""
       </div>
       <div class="dlg-bottom">
         <div class="sect-facts"><h4>Details</h4><dl class="facts"></dl></div>
-        <div class="sect-links"><h4>Links</h4><div class="links"></div></div>
       </div>
       <div class="dlg-nav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
     </div>
@@ -109,12 +107,12 @@ MODAL_JS = r"""
     show(imgs[0] || '', b.title);
     const facts = $('.facts'); facts.replaceChildren();
     Object.entries(b.facts).forEach(([k, v]) => facts.append(el('dt', {textContent: k}), el('dd', {textContent: v})));
-    $('.sect-facts').hidden = !Object.keys(b.facts).length;
+    if (b.links.length) facts.append(el('dt', {textContent: 'Links'}), el('dd', {className: 'links'}, ...b.links.map(([t, href]) => el('a', {href, textContent: t + ' ↗', target: '_blank', rel: 'noopener'}))));
+    $('.sect-facts').hidden = !Object.keys(b.facts).length && !b.links.length;
     for (const key of ['contents', 'notes']) {
       $('.' + key).replaceChildren(...b[key].map(t => el('li', {textContent: t})));
       $('.sect-' + key).hidden = !b[key].length;
     }
-    $('.links').replaceChildren(...b.links.map(([t, href]) => el('a', {href, textContent: t + ' ↗', target: '_blank', rel: 'noopener'})));
     const i = order.indexOf(id);
     $('.prev').disabled = i <= 0; $('.next').disabled = i >= order.length - 1;
     $('.dlg-text').scrollTop = 0; $('.dlg-media').scrollTop = 0;
