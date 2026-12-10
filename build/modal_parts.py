@@ -121,7 +121,9 @@ MODAL_JS = r"""
   function fitMain() {
     const main = $('.dlg-main img'), box = $('.dlg-main');
     if (!main.naturalWidth || !box.clientHeight) return;
-    const k = Math.min(box.clientWidth / main.naturalWidth, box.clientHeight / main.naturalHeight);
+    const strip = $('.tstrip'), hasStrip = getComputedStyle(strip).display !== 'none';
+    const h = box.clientHeight - (hasStrip ? 0 : 72 + 16);
+    const k = Math.min(box.clientWidth / main.naturalWidth, h / main.naturalHeight);
     main.style.width = Math.floor(main.naturalWidth * k) + 'px';
     main.style.height = Math.floor(main.naturalHeight * k) + 'px';
   }
