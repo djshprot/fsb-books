@@ -76,11 +76,11 @@
   .tstrip:has(.thumbs:empty) { display:none; }
   .thumbs { scrollbar-width:none; }
   .thumbs::-webkit-scrollbar { display:none; }
-  .tscroll { position:absolute; top:0; height:72px; width:32px; border:none; padding:0; cursor:pointer; color:var(--ink); display:flex; align-items:center; justify-content:center; transition:color .15s, opacity .15s; }
+  .tscroll { position:absolute; top:0; height:72px; width:24px; border:none; padding:0; cursor:pointer; color:var(--ink); display:flex; align-items:center; justify-content:center; transition:color .15s, opacity .15s; }
   .tscroll svg { width:8px; height:14px; }
   .tscroll:hover { color:var(--hover); }
-  .tscroll.l { left:0; background:linear-gradient(90deg, #e8e5df 55%, rgba(232,229,223,0)); justify-content:flex-start; }
-  .tscroll.r { right:0; background:linear-gradient(270deg, #e8e5df 55%, rgba(232,229,223,0)); justify-content:flex-end; }
+  .tscroll.l { left:0; background:#e8e5df; justify-content:flex-start; }
+  .tscroll.r { right:0; background:#e8e5df; justify-content:flex-end; }
   .tscroll[hidden] { display:none; }
   .thumbs button { border:2px solid transparent; padding:0; background:none; cursor:pointer; width:72px; height:72px; flex:none; box-sizing:border-box; }
   .thumbs button img { width:100%; height:100%; object-fit:cover; display:block; }
