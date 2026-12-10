@@ -46,8 +46,11 @@ MODAL_CSS = r"""
   .dlg-text ul.contents li + li::before { content:' · '; color:var(--mute); }
   .links { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13px; }
   .links a { color:var(--ink); }
-  .dlg-close { position:absolute; top:13px; right:16px; width:40px; height:40px; border:none; background:transparent;
-               font-size:28px; line-height:1; cursor:pointer; color:var(--ink); }
+  dialog#book:focus { outline:none; }
+  .dlg-close { position:absolute; top:15px; right:32px; width:40px; height:40px; padding:0; border:none; background:transparent; cursor:pointer; color:var(--ink); display:flex; align-items:center; justify-content:center; }
+  .dlg-close svg { display:block; width:16px; height:16px; }
+  .dlg-close:focus { outline:none; }
+  .dlg-close:focus-visible { outline:2px solid var(--ink); outline-offset:-2px; }
   .dlg-nav { display:flex; justify-content:space-between; padding-top:12px; font-size:14px; }
   .dlg-nav button { background:none; border:none; cursor:pointer; font:inherit; font-weight:700; color:var(--ink); padding:4px 0; }
   .dlg-nav button:disabled { visibility:hidden; }
@@ -58,7 +61,7 @@ MODAL_CSS = r"""
 
 MODAL_JS = r"""
 <dialog id="book" aria-labelledby="dlg-title" tabindex="-1">
-  <button class="dlg-close" aria-label="Close">×</button>
+  <button class="dlg-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></button>
   <div class="dlg">
     <div class="dlg-media"><div class="dlg-main"><img alt=""></div><div class="thumbs"></div></div>
     <div class="dlg-text">
@@ -126,7 +129,7 @@ MODAL_JS = r"""
   }
   function open(id, push) {
     if (!render(id)) return;
-    if (!dlg.open) dlg.showModal();
+    if (!dlg.open) { dlg.showModal(); dlg.focus(); }
     if (push) history.pushState(null, '', '#' + id); else history.replaceState(null, '', '#' + id);
   }
   function close() { if (dlg.open) dlg.close(); }
