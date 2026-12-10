@@ -17,7 +17,7 @@ MODAL_CSS = r"""
   .thumbs button { border:2px solid transparent; padding:0; background:none; cursor:pointer; width:72px; height:72px; }
   .thumbs button img { width:100%; height:100%; object-fit:cover; display:block; }
   .thumbs button[aria-current="true"] { border-color:var(--ink); }
-  .dlg-text { padding:26px 44px 28px; overflow:auto; display:flex; flex-direction:column; }
+  .dlg-text { padding:26px 44px 22px; overflow:auto; display:flex; flex-direction:column; }
   .dlg-text .band { display:flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); }
   .dlg-text .band .vol { color:var(--ink); font-weight:700; }
   .dlg-text .band .ser { font-weight:600; color:var(--ink); }
@@ -27,11 +27,11 @@ MODAL_CSS = r"""
   .dlg-text h2 .t2 { display:block; }
   .dlg-text .authors { font-size:16px; color:var(--mute); margin-top:18px; }
   .dlg-text p.desc { font-size:16px; line-height:1.55; margin:0; }
-  .dlg-text h4 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:0 0 10px; font-weight:600; }
+  .dlg-text h4 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:0 0 5px; font-weight:600; }
   .dlg-top { flex:1; min-height:0; overflow:hidden; }
   .dlg-top > div { margin-top:24px; }
-  .dlg-top > .band { margin-top:0; }
-  .dlg-bottom { margin-top:auto; padding:16px 0 18px; display:flex; flex-direction:column; gap:14px; }
+  .dlg-top > .dlg-head { margin-top:0; min-height:167px; }
+  .dlg-bottom { margin-top:auto; padding:16px 0 8px; display:flex; flex-direction:column; gap:14px; }
   .dlg-bottom .sect-facts { background:#fff; padding:16px 20px 18px; }
   .dlg-bottom .facts { grid-template-columns:112px minmax(0,1fr); }
   .facts dd.links { display:flex; flex-wrap:wrap; gap:4px 18px; }
@@ -62,9 +62,11 @@ MODAL_JS = r"""
     <div class="dlg-media"><div class="dlg-main"><img alt=""></div><div class="thumbs"></div></div>
     <div class="dlg-text">
       <div class="dlg-top">
-        <div class="band"></div>
-        <div class="authors"></div>
-        <h2 id="dlg-title"></h2>
+        <div class="dlg-head">
+          <div class="band"></div>
+          <div class="authors"></div>
+          <h2 id="dlg-title"></h2>
+        </div>
         <div class="sect-desc"><h4>About the book</h4><p class="desc"></p></div>
         <div class="sect-contents"><h4>Contents</h4><ul class="contents"></ul></div>
         <div class="sect-notes"><h4>Notes</h4><ul class="notes"></ul></div>
