@@ -96,12 +96,13 @@ page = f'''<!DOCTYPE html>
   * {{ box-sizing:border-box; }}
   body {{ margin:0; background:var(--bg); color:var(--ink);
          font:16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }}
-  .wrap {{ max-width:1760px; margin:0 auto; padding:56px 28px 0; }}
+  .wrap {{ max-width:1760px; margin:0 auto; padding:16px 28px 0; }}
   .top h1 {{ font-size:44px; line-height:1.05; margin:0 0 14px; font-weight:600; letter-spacing:-.01em; }}
   .top p {{ max-width:1150px; color:var(--mute); margin:0 0 10px; }}
   .logo {{ display:block; width:260px; max-width:100%; height:auto; color:var(--ink); margin-bottom:30px; }}
-  .head {{ position:sticky; top:0; z-index:10; background:var(--bg); display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; padding:20px 0; margin:-20px 0 10px; border-bottom:1px solid transparent; transition:border-color .2s; }}
-  .head.stuck {{ border-bottom-color:var(--line); }}
+  .bar {{ position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid transparent; transition:border-color .2s; }}
+  .bar.stuck {{ border-bottom-color:var(--line); }}
+  .head {{ max-width:1760px; margin:0 auto; padding:24px 28px; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }}
   .head .logo {{ margin:0; }}
   nav {{ display:flex; gap:36px; flex-wrap:wrap; font-size:15px; font-weight:600; }}
   nav a {{ color:var(--ink); text-decoration:none; padding:6px 0; border-bottom:2px solid transparent; transition:border-color .15s; }}
@@ -138,7 +139,7 @@ page = f'''<!DOCTYPE html>
 </style>
 </head>
 <body>
-<div class="wrap">
+<header class="bar">
     <div class="head">
       {LOGO}
       <nav aria-label="Series">
@@ -147,6 +148,8 @@ page = f'''<!DOCTYPE html>
         {f'<a href="#extra">Other<sup>{len(extra)}</sup></a>' if extra else ''}
       </nav>
     </div>
+</header>
+<div class="wrap">
   <div class="top">
     <p>The publishing programme of FSB, the door-handle maker from Brakel in Westphalia. In 1986, asked to design a new catalogue, Otl Aicher told managing director Jürgen W. Braun to first work out what the company stood for. The result was “Greifen und Griffe”, the first book of the FSB Edition. From 2004 the architecture series Wege zur Architektur carried the tradition on.</p>
   </div>

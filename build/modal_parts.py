@@ -58,7 +58,7 @@ MODAL_JS = r"""
 </dialog>
 <script>
 (() => {
-  const head = document.querySelector('.head');
+  const head = document.querySelector('.bar');
   const onScroll = () => head.classList.toggle('stuck', scrollY > 30);
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
