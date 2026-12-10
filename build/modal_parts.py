@@ -1,7 +1,7 @@
 MODAL_CSS = r"""
   a.book { display:block; background:none; color:inherit; text-decoration:none; cursor:pointer; }
-  a.book img { display:block; width:100%; height:auto; transition:transform .15s, box-shadow .15s; }
-  a.book:hover img { transform:translateY(-4px); box-shadow:0 14px 30px rgba(0,0,0,.22); }
+  a.book img { display:block; width:100%; height:auto; aspect-ratio:5/7; object-fit:cover; transition:box-shadow .2s; }
+  a.book:hover img { box-shadow:0 12px 30px rgba(0,0,0,.28); }
   a.book:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
   .meta p { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
   .isbn { display:flex; justify-content:space-between; gap:8px; }
