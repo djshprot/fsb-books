@@ -39,7 +39,7 @@ MODAL_CSS = r"""
   .facts dt { color:var(--mute); }
   .facts dd { margin:0; }
   .dlg-text ul { margin:0; padding:0; list-style:none; font-size:13px; line-height:1.55; }
-  .dlg-text ul.notes { font-size:16px; line-height:1.55; }
+  .dlg-text ul.notes, .dlg-text ul.contents { font-size:16px; line-height:1.55; }
   .dlg-text ul.notes li + li { margin-top:6px; }
   .dlg-text ul.contents li { display:inline; }
   .dlg-text ul.contents li + li::before { content:' · '; color:var(--mute); }
