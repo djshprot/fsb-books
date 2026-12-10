@@ -94,7 +94,7 @@ page = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FSB Books · Franz Schneider Brakel</title>
 <style>
@@ -102,7 +102,7 @@ page = f'''<!DOCTYPE html>
   * {{ box-sizing:border-box; }}
   html, body {{ overflow-x:clip; }}
   body {{ margin:0; background:var(--bg); color:var(--ink);
-         font:16px/1.5 "News Cycle", "Helvetica Neue", Helvetica, Arial, sans-serif; }}
+         font:16px/1.5 "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif; }}
   .wrap {{ max-width:1760px; margin:0 auto; padding:16px 28px 0; }}
   .top h1 {{ font-size:44px; line-height:1.05; margin:0 0 14px; font-weight:600; letter-spacing:-.01em; }}
   .top {{ padding-bottom:26px; border-bottom:1px solid var(--line); }}
