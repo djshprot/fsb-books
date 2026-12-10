@@ -16,11 +16,20 @@ MODAL_CSS = r"""
   .dlg-main { position:relative; }
   .dlg-main img { max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 10px 30px rgba(0,0,0,.2); }
   .dlg-main img { flex:none; }
-  .thumbs { display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; flex:none; padding-bottom:6px; scrollbar-width:thin; }
-  .thumbs:empty { display:none; }
+  .thumbs { display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; flex:none; }
+  .tstrip { position:relative; flex:none; }
+  .tstrip:has(.thumbs:empty) { display:none; }
+  .thumbs { scrollbar-width:none; }
+  .thumbs::-webkit-scrollbar { display:none; }
+  .tscroll { position:absolute; top:0; height:72px; width:32px; border:none; padding:0; cursor:pointer; color:var(--ink); display:flex; align-items:center; justify-content:center; transition:color .15s, opacity .15s; }
+  .tscroll svg { width:8px; height:14px; }
+  .tscroll:hover { color:var(--hover); }
+  .tscroll.l { left:0; background:linear-gradient(90deg, #e8e5df 55%, rgba(232,229,223,0)); justify-content:flex-start; }
+  .tscroll.r { right:0; background:linear-gradient(270deg, #e8e5df 55%, rgba(232,229,223,0)); justify-content:flex-end; }
+  .tscroll[hidden] { display:none; }
   .thumbs button { border:2px solid transparent; padding:0; background:none; cursor:pointer; width:72px; height:72px; flex:none; box-sizing:border-box; }
   .thumbs button img { width:100%; height:100%; object-fit:cover; display:block; }
-  .thumbs button[aria-current="true"] { border-color:var(--ink); }
+  .thumbs button[aria-current="true"] { border-color:var(--hover); }
   .dlg-text { padding:26px 44px 22px; overflow:auto; display:flex; flex-direction:column; }
   .dlg-text .band { display:flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); }
   .dlg-text .band .vol { color:var(--ink); font-weight:700; }
@@ -68,7 +77,7 @@ MODAL_JS = r"""
 <dialog id="book" aria-labelledby="dlg-title" tabindex="-1">
   <button class="dlg-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></button>
   <div class="dlg">
-    <div class="dlg-media"><div class="dlg-main"><img alt=""></div><div class="thumbs"></div></div>
+    <div class="dlg-media"><div class="dlg-main"><img alt=""></div><div class="tstrip"><button type="button" class="tscroll l" aria-label="Scroll thumbnails left"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1L1 7l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="thumbs"></div><button type="button" class="tscroll r" aria-label="Scroll thumbnails right"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
     <div class="dlg-text">
       <div class="dlg-top">
         <div class="dlg-head">
@@ -100,6 +109,15 @@ MODAL_JS = r"""
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
   let current = null;
 
+  function updTs() {
+    const t = $('.thumbs'), max = t.scrollWidth - t.clientWidth;
+    $('.tscroll.l').hidden = t.scrollLeft <= 1;
+    $('.tscroll.r').hidden = t.scrollLeft >= max - 1;
+  }
+  $('.thumbs').addEventListener('scroll', updTs);
+  addEventListener('resize', updTs);
+  $('.tscroll.l').onclick = () => $('.thumbs').scrollBy({left: -240, behavior: 'smooth'});
+  $('.tscroll.r').onclick = () => $('.thumbs').scrollBy({left: 240, behavior: 'smooth'});
   function fitMain() {
     const main = $('.dlg-main img'), box = $('.dlg-main');
     if (!main.naturalWidth || !box.clientHeight) return;
@@ -128,7 +146,7 @@ MODAL_JS = r"""
       btn.dataset.src = src; btn.onclick = () => show(src, b.title); thumbs.append(btn);
     });
     show(imgs[0] || '', b.title);
-    thumbs.scrollLeft = 0;
+    thumbs.scrollLeft = 0; updTs();
     const facts = $('.facts'); facts.replaceChildren();
     Object.entries(b.facts).forEach(([k, v]) => facts.append(el('dt', {textContent: k}), el('dd', {textContent: v})));
     if (b.links.length) facts.append(el('dt', {textContent: 'Links'}), el('dd', {className: 'links'}, ...b.links.map(([t, href]) => el('a', {href, textContent: t + ' ↗', target: '_blank', rel: 'noopener'}))));
@@ -145,7 +163,7 @@ MODAL_JS = r"""
   function open(id, push) {
     if (!render(id)) return;
     if (!dlg.open) { dlg.showModal(); dlg.focus(); }
-    fitMain();
+    fitMain(); updTs();
     if (push) history.pushState(null, '', '#' + id); else history.replaceState(null, '', '#' + id);
   }
   function close() { if (dlg.open) dlg.close(); }
