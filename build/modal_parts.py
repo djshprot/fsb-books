@@ -45,7 +45,7 @@ MODAL_CSS = r"""
   .links a { color:var(--ink); }
   .dlg-close { position:absolute; top:13px; right:16px; width:40px; height:40px; border:none; background:transparent;
                font-size:28px; line-height:1; cursor:pointer; color:var(--ink); }
-  .dlg-nav { display:flex; justify-content:space-between; padding-top:12px; border-top:1px solid var(--line); font-size:14px; }
+  .dlg-nav { display:flex; justify-content:space-between; padding-top:12px; font-size:14px; }
   .dlg-nav button { background:none; border:none; cursor:pointer; font:inherit; color:var(--ink); padding:4px 0; }
   .dlg-nav button:disabled { visibility:hidden; }
   @media (max-height:847px) { .dlg-top { flex:none; overflow:visible; } .dlg-bottom { height:auto; margin-top:24px; padding-bottom:16px; } .dlg-nav { margin-top:auto; } }
