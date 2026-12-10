@@ -29,7 +29,7 @@ MODAL_CSS = r"""
   .tscroll[hidden] { display:none; }
   .thumbs button { border:2px solid transparent; padding:0; background:none; cursor:pointer; width:72px; height:72px; flex:none; box-sizing:border-box; }
   .thumbs button img { width:100%; height:100%; object-fit:cover; display:block; }
-  .thumbs button[aria-current="true"] { border-color:var(--hover); }
+  .thumbs button[aria-current="true"] { border-color:var(--ink); }
   .dlg-text { padding:26px 44px 22px; overflow:auto; display:flex; flex-direction:column; }
   .dlg-text .band { display:flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); }
   .dlg-text .band .vol { color:var(--ink); font-weight:700; }
