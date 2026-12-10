@@ -1,6 +1,7 @@
 MODAL_CSS = r"""
-  a.book { color:inherit; text-decoration:none; cursor:pointer; transition:box-shadow .15s, transform .15s; }
-  a.book:hover { box-shadow:0 8px 24px rgba(0,0,0,.10); transform:translateY(-2px); }
+  a.book { display:block; background:none; color:inherit; text-decoration:none; cursor:pointer; }
+  a.book img { display:block; width:100%; height:auto; transition:transform .15s, box-shadow .15s; }
+  a.book:hover img { transform:translateY(-4px); box-shadow:0 14px 30px rgba(0,0,0,.22); }
   a.book:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
   .meta p { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
   .isbn { display:flex; justify-content:space-between; gap:8px; }
@@ -57,6 +58,10 @@ MODAL_JS = r"""
 </dialog>
 <script>
 (() => {
+  const head = document.querySelector('.head');
+  const onScroll = () => head.classList.toggle('stuck', scrollY > 30);
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
   const BOOKS = JSON.parse(document.getElementById('books-data').textContent);
   const order = [...document.querySelectorAll('a.book')].map(a => a.dataset.id);
   const dlg = document.getElementById('book');

@@ -63,18 +63,10 @@ def card(prefix, b, label):
     e = html.escape
     img = (f'<img src="{e(src)}" alt="Cover: {e(b["title"])}" loading="lazy">'
            if src else '<div class="nocover">cover not found</div>')
-    isbn = f'<span>ISBN {e(b["isbn"])}</span>' if b.get("isbn") else ""
-    more = f'<span class="more">{len(gal)} photos →</span>' if gal else '<span class="more">Details →</span>'
+    tip = e(f'{label} {b["band"]} · {b["year"]} — {b["title"]}')
     return f'''
-    <a class="book" href="#{bid}" data-id="{bid}">
+    <a class="book" href="#{bid}" data-id="{bid}" title="{tip}" aria-label="{tip}">
       <div class="cover">{img}</div>
-      <div class="meta">
-        <div class="band">{label} {b["band"]} · {b["year"]}</div>
-        <h3>{e(b["title"])}</h3>
-        <div class="authors">{e(b["authors"])}</div>
-        <p>{e(b["description_ru"])}</p>
-        <div class="isbn">{isbn}{more}</div>
-      </div>
     </a>'''
 
 ed = sorted(load("ed1_8.json") + load("ed9_16.json"), key=lambda b: b["band"])
@@ -107,28 +99,29 @@ page = f'''<!DOCTYPE html>
   .wrap {{ max-width:1760px; margin:0 auto; padding:56px 28px 0; }}
   .top h1 {{ font-size:44px; line-height:1.05; margin:0 0 14px; font-weight:600; letter-spacing:-.01em; }}
   .top p {{ max-width:1150px; color:var(--mute); margin:0 0 10px; }}
-  .logo {{ display:block; width:300px; max-width:100%; height:auto; color:var(--ink); margin-bottom:30px; }}
-  .head {{ display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; margin-bottom:30px; }}
+  .logo {{ display:block; width:260px; max-width:100%; height:auto; color:var(--ink); margin-bottom:30px; }}
+  .head {{ position:sticky; top:0; z-index:10; background:var(--bg); display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; padding:20px 0; margin:-20px 0 10px; border-bottom:1px solid transparent; transition:border-color .2s; }}
+  .head.stuck {{ border-bottom-color:var(--line); }}
   .head .logo {{ margin:0; }}
   nav {{ display:flex; gap:36px; flex-wrap:wrap; font-size:15px; font-weight:600; }}
   nav a {{ color:var(--ink); text-decoration:none; padding:6px 0; border-bottom:2px solid transparent; transition:border-color .15s; }}
   nav a:hover {{ border-bottom-color:var(--ink); }}
   nav a sup {{ font-size:11px; font-weight:400; color:var(--mute); margin-left:3px; }}
-  section {{ scroll-margin-top:24px; }}
+  section {{ scroll-margin-top:110px; }}
   section {{ margin-top:72px; }}
   .sec {{ border-top:2px solid var(--ink); padding-top:14px; margin-bottom:28px;
  }}
   .sec h2 {{ margin:0; font-size:26px; font-weight:600; }}
   .sec p {{ margin:8px 0 0; color:var(--mute); font-size:15px; max-width:1150px; }}
-  .grid {{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:28px 20px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:44px 32px; align-items:end; }}
   @media (max-width:1400px) {{ .grid {{ grid-template-columns:repeat(4, minmax(0,1fr)); }} }}
   @media (max-width:1000px) {{ .grid {{ grid-template-columns:repeat(3, minmax(0,1fr)); }} }}
   @media (max-width:760px) {{ .grid {{ grid-template-columns:repeat(2, minmax(0,1fr)); }} }}
   @media (max-width:480px) {{ .grid {{ grid-template-columns:1fr; }} }}
   .book {{ background:var(--card); display:flex; flex-direction:column; }}
-  .cover {{ aspect-ratio:7/10; background:#e8e5df; display:flex; align-items:center; justify-content:center;
-           padding:16px; }}
-  .cover img {{ max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 6px 18px rgba(0,0,0,.18); }}
+  .cover {{ display:flex; align-items:flex-end; justify-content:center; height:100%;
+           padding:0; }}
+  .cover img {{ box-shadow:0 4px 14px rgba(0,0,0,.16); }}
   .nocover {{ color:var(--mute); font-size:13px; }}
   .meta {{ padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }}
   .band {{ font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); }}
@@ -146,7 +139,6 @@ page = f'''<!DOCTYPE html>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
     <div class="head">
       {LOGO}
       <nav aria-label="Series">
@@ -155,6 +147,7 @@ page = f'''<!DOCTYPE html>
         {f'<a href="#extra">Other<sup>{len(extra)}</sup></a>' if extra else ''}
       </nav>
     </div>
+  <div class="top">
     <p>The publishing programme of FSB, the door-handle maker from Brakel in Westphalia. In 1986, asked to design a new catalogue, Otl Aicher told managing director Jürgen W. Braun to first work out what the company stood for. The result was “Greifen und Griffe”, the first book of the FSB Edition. From 2004 the architecture series Wege zur Architektur carried the tradition on.</p>
   </div>
   {section("edition", "FSB Edition", "1987–2000. Sixteen volumes on the hand, gripping, the door handle and design. Published by Verlag der Buchhandlung Walther König, Cologne; designed in the system of Otl Aicher and Sepp Landsbek.", ed, "ed", "Vol.")}
