@@ -33,12 +33,14 @@ MODAL_CSS = r"""
   .dlg-top > .band { margin-top:0; }
   .dlg-bottom { height:250px; padding-bottom:18px; display:flex; flex-direction:column; gap:14px; }
   .dlg-bottom .sect-facts { background:#fff; padding:16px 20px 18px; flex:1; }
-  .dlg-bottom .facts { grid-template-columns:76px minmax(0,1fr); }
+  .dlg-bottom .facts { grid-template-columns:max-content minmax(0,1fr); }
   .facts dd.links { display:flex; flex-wrap:wrap; gap:4px 18px; }
   .facts { display:grid; grid-template-columns:max-content 1fr; gap:4px 20px; margin:0; font-size:13px; }
   .facts dt { color:var(--mute); }
   .facts dd { margin:0; }
   .dlg-text ul { margin:0; padding:0; list-style:none; font-size:13px; line-height:1.55; }
+  .dlg-text ul.notes { font-size:16px; line-height:1.55; }
+  .dlg-text ul.notes li + li { margin-top:6px; }
   .dlg-text ul.contents li { display:inline; }
   .dlg-text ul.contents li + li::before { content:' · '; color:var(--mute); }
   .links { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13px; }
