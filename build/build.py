@@ -110,9 +110,9 @@ page = f'''<!DOCTYPE html>
   nav a sup {{ font-size:11px; font-weight:400; color:var(--mute); margin-left:3px; }}
   section {{ scroll-margin-top:110px; }}
   section {{ margin-top:72px; }}
-  .sec {{ border-top:2px solid var(--ink); padding-top:14px; margin-bottom:28px;
+  .sec {{ padding-top:24px; margin-bottom:28px;
  }}
-  .sec h2 {{ margin:0; font-size:26px; font-weight:600; }}
+  .sec h2 {{ margin:0; font-size:40px; line-height:1.1; font-weight:700; letter-spacing:-.01em; }}
   .sec p {{ margin:8px 0 0; color:var(--mute); font-size:15px; max-width:1150px; }}
   .grid {{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:44px 32px; align-items:end; }}
   @media (max-width:1400px) {{ .grid {{ grid-template-columns:repeat(4, minmax(0,1fr)); }} }}
