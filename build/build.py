@@ -9,10 +9,15 @@ def load(name):
     p = os.path.join(HERE, name)
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
 
+def ver(path):
+    import hashlib
+    return hashlib.md5(open(path, "rb").read()).hexdigest()[:8]
+
 def cover_src(prefix, book):
     local = f"{prefix}{book['band']:02d}.jpg"
-    if os.path.exists(os.path.join(COVERS, local)):
-        return "covers/" + local
+    path = os.path.join(COVERS, local)
+    if os.path.exists(path):
+        return "covers/" + local + "?v=" + ver(path)
     return book.get("cover_url") or ""
 
 sys.path.insert(0, HERE)
@@ -50,7 +55,7 @@ def card(prefix, b, label):
     gal = []
     n = 1
     while os.path.exists(os.path.join(GALLERY, f"{bid}-{n}.jpg")):
-        gal.append(f"gallery/{bid}-{n}.jpg"); n += 1
+        gal.append(f"gallery/{bid}-{n}.jpg?v=" + ver(os.path.join(GALLERY, f"{bid}-{n}.jpg"))); n += 1
     facts = dict(det.get("facts", {}))
     if "Credits" in facts:
         facts["Credits"] = ", ".join(", ".join(n.replace(" ", "\u00a0") for n in seg.split(", ")) for seg in facts["Credits"].split(" · "))
