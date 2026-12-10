@@ -287,7 +287,7 @@
   function render(id) {
     const b = BOOKS[id]; if (!b) return false;
     current = id;
-    $('.band').replaceChildren(el('span', {className: 'vol', textContent: b.label.split(' · ')[0]}), el('span', {className: 'ser', textContent: b.series}), el('span', {textContent: b.label.split(' · ').slice(1).join(' · ')}));
+    $('.band').replaceChildren(el('span', {className: 'ser', textContent: b.series}), el('span', {className: 'vol', textContent: b.label.split(' · ')[0]}), el('span', {textContent: b.label.split(' · ').slice(1).join(' · ')}));
     const parts = b.title.split(' · ');
     $('#dlg-title').replaceChildren(el('span', {className: 't1', textContent: parts[0]}), ...parts.slice(1).map(p => el('span', {className: 't2', textContent: p})));
     $('.authors').textContent = b.authors;
